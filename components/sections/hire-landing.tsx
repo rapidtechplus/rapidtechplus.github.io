@@ -6,7 +6,7 @@ import {
   SectionHead,
   IconCard,
   RelatedGrid,
-  FaqAccordion,
+  FaqSection,
   CtaBanner,
   CtaActions,
   Tag,
@@ -17,6 +17,8 @@ import {
   SectionNav,
   type SectionLink,
 } from "@/components/sections/section-nav";
+import { EngagementFacts } from "@/components/sections/hero-aside";
+import { EngagementModels } from "@/components/sections/engagement-models";
 
 type ProcessStep = { icon: string; title: string; body: string };
 
@@ -31,7 +33,6 @@ type ProcessStep = { icon: string; title: string; body: string };
  */
 export function HireLanding({
   crumbs,
-  eyebrow,
   title,
   lead,
   overview,
@@ -39,7 +40,6 @@ export function HireLanding({
   reasons,
   skills,
   skillsTitle,
-  models,
   technologies,
   process,
   faqs,
@@ -49,15 +49,13 @@ export function HireLanding({
   assistant,
 }: {
   crumbs: Crumb[];
-  eyebrow: string;
-  title: ReactNode;
+  title: string;
   lead?: ReactNode;
   overview?: ReactNode;
   overviewTitle: string;
   reasons: Feature[];
   skills: Feature[];
   skillsTitle: string;
-  models: Feature[];
   technologies?: string[];
   process: readonly ProcessStep[];
   faqs?: Faq[];
@@ -70,7 +68,7 @@ export function HireLanding({
     ...(overview ? [{ id: "overview", label: "Overview" }] : []),
     ...(reasons.length ? [{ id: "why-us", label: "Why us" }] : []),
     ...(skills.length ? [{ id: "skills", label: "Skills" }] : []),
-    ...(models.length ? [{ id: "models", label: "Hiring models" }] : []),
+    { id: "models", label: "Hiring models" },
     ...(technologies?.length ? [{ id: "stack", label: "Stack" }] : []),
     { id: "process", label: "Process" },
     ...(faqs?.length ? [{ id: "faq", label: "FAQ" }] : []),
@@ -80,10 +78,10 @@ export function HireLanding({
     <>
       <PageHero
         crumbs={crumbs}
-        eyebrow={eyebrow}
         title={title}
         lead={lead}
         actions={<CtaActions />}
+        aside={<EngagementFacts tools={technologies} />}
       />
 
       <SectionNav sections={sections} />
@@ -92,32 +90,26 @@ export function HireLanding({
       {overview ? (
         <section id="overview">
           <div className="container">
-            <SectionHead eyebrow="Overview" title={overviewTitle}>
-              {overview}
-            </SectionHead>
+            <SectionHead title={overviewTitle}>{overview}</SectionHead>
           </div>
         </section>
       ) : null}
 
       {/* Why Rapid Tech Plus */}
       {reasons.length > 0 ? (
-        <section id="why-us" className="band">
-          <div className="container-wide container">
-            <SectionHead
-              eyebrow="Why us"
-              title="Why hire through Rapid Tech Plus"
-            >
+        <section id="why-us">
+          <div className="container">
+            <SectionHead title="Why hire through Rapid Tech Plus">
               Senior specialists, matched fast, working the way your team
               already does.
             </SectionHead>
             <div className="grid-3 grid">
-              {reasons.map((r, i) => (
+              {reasons.map((r) => (
                 <IconCard
                   key={r.title}
                   icon={r.icon}
                   title={r.title}
                   body={r.body}
-                  delay={i * 0.05}
                 />
               ))}
             </div>
@@ -128,19 +120,18 @@ export function HireLanding({
       {/* Developer skills */}
       {skills.length > 0 ? (
         <section id="skills">
-          <div className="container-wide container">
-            <SectionHead eyebrow="Skills" title={skillsTitle}>
+          <div className="container">
+            <SectionHead title={skillsTitle}>
               The core strengths this specialist brings to your team from day
               one.
             </SectionHead>
             <div className="grid-3 grid">
-              {skills.map((s, i) => (
+              {skills.map((s) => (
                 <IconCard
                   key={s.title}
                   icon={s.icon}
                   title={s.title}
                   body={s.body}
-                  delay={i * 0.05}
                 />
               ))}
             </div>
@@ -149,36 +140,22 @@ export function HireLanding({
       ) : null}
 
       {/* Hiring models */}
-      {models.length > 0 ? (
-        <section id="models" className="band">
-          <div className="container-wide container">
-            <SectionHead eyebrow="Hiring models" title="Ways to hire">
-              Choose the engagement that fits how you want to work — switch as
-              your needs change.
-            </SectionHead>
-            <div className="grid-3 grid">
-              {models.map((m, i) => (
-                <IconCard
-                  key={m.title}
-                  icon={m.icon}
-                  title={m.title}
-                  body={m.body}
-                  delay={i * 0.05}
-                />
-              ))}
-            </div>
-          </div>
-        </section>
-      ) : null}
+
+      <section id="models">
+        <div className="container">
+          <SectionHead title="Ways to hire">
+            Choose the engagement that fits how you want to work — switch as
+            your needs change.
+          </SectionHead>
+          <EngagementModels />
+        </div>
+      </section>
 
       {/* Technology stack */}
       {technologies && technologies.length > 0 ? (
         <section id="stack">
           <div className="container">
-            <SectionHead
-              eyebrow="Technology stack"
-              title="Tools they work with"
-            >
+            <SectionHead title="Tools they work with">
               A modern, proven stack — matched to your project, not forced onto
               it.
             </SectionHead>
@@ -192,10 +169,9 @@ export function HireLanding({
       ) : null}
 
       {/* Hiring process — scroll-told */}
-      <section id="process" className="band">
-        <div className="container-wide container">
+      <section id="process">
+        <div className="container">
           <ProcessScroll
-            eyebrow="How it works"
             title="From first call to shipping"
             lead="A clear, low-friction path from telling us your needs to a specialist delivering in your team."
             steps={process}
@@ -206,21 +182,12 @@ export function HireLanding({
 
       {/* FAQs */}
       {faqs && faqs.length > 0 ? (
-        <section id="faq">
-          <div className="container">
-            <SectionHead eyebrow="FAQ" title="Frequently asked questions" />
-            <FaqAccordion items={faqs} />
-          </div>
-        </section>
+        <FaqSection title="Frequently asked questions" items={faqs} />
       ) : null}
 
       {/* Related roles */}
       {related && related.length > 0 ? (
-        <RelatedGrid
-          eyebrow="Related roles"
-          title={relatedTitle ?? "More roles"}
-          items={related}
-        />
+        <RelatedGrid title={relatedTitle ?? "More roles"} items={related} />
       ) : null}
 
       <CtaBanner title={cta.title} body={cta.body} />

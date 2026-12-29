@@ -34,7 +34,7 @@ export function SectionNav({ sections }: { sections: SectionLink[] }) {
 
   return (
     <nav className="secnav" aria-label="On this page">
-      <div className="secnav-inner container-wide container">
+      <div className="secnav-inner container">
         {sections.map((s) => (
           <a
             key={s.id}

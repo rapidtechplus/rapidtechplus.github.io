@@ -1,7 +1,5 @@
 import type { Metadata } from "next";
-import { Reveal } from "@/components/reveal";
-import { PageHero, IconCard } from "@/components/sections/pieces";
-import { ButtonLink } from "@/components/ui/button";
+import { PageHero, IconCard, CtaBanner } from "@/components/sections/pieces";
 import { products } from "@/content/products";
 import { JsonLd } from "@/components/seo/json-ld";
 import { webPageJsonLd } from "@/lib/structured-data";
@@ -42,17 +40,13 @@ export default function ProductsPage() {
 
       <PageHero
         crumbs={[{ label: "Home", href: "/" }, { label: "Products" }]}
-        eyebrow="Products & work"
-        title={
-          <>
-            The kind of software <span className="grad-text">we build</span>
-          </>
-        }
+        title="The kind of software we build"
         lead="We craft products and platforms across industries. Here's a snapshot of the solutions we specialize in delivering."
       />
 
-      <section style={{ paddingTop: "clamp(24px,4vw,48px)" }}>
-        <div className="container-wide container">
+      <section>
+        <div className="container">
+          <h2 className="sr-only">All products</h2>
           <div className="grid-3 grid">
             {products.map((p) => (
               <IconCard
@@ -64,23 +58,13 @@ export default function ProductsPage() {
               />
             ))}
           </div>
-
-          <div style={{ marginTop: 40 }}>
-            <Reveal className="panel">
-              <div style={{ textAlign: "center" }}>
-                <span className="eyebrow">Building our portfolio</span>
-                <h2 style={{ fontSize: "1.6rem" }}>New engagements welcome</h2>
-                <p style={{ maxWidth: "56ch", margin: "0 auto 20px" }}>
-                  Rapid Tech Plus is actively taking on new projects. Detailed
-                  case studies will be published here as engagements complete.
-                  Want to be one of them?
-                </p>
-                <ButtonLink href="/contact">Start a conversation →</ButtonLink>
-              </div>
-            </Reveal>
-          </div>
         </div>
       </section>
+
+      <CtaBanner
+        title="New engagements welcome"
+        body="We're taking on new projects, and we'll publish detailed case studies here as they complete. Want yours to be one of them?"
+      />
     </>
   );
 }

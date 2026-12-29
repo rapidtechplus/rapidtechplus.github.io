@@ -1,5 +1,3 @@
-import { Reveal } from "@/components/reveal";
-import { Ico } from "@/components/icon";
 import type { Crumb } from "@/components/sections/breadcrumbs";
 import {
   CASE_STUDY_DISCLOSURE,
@@ -7,12 +5,13 @@ import {
   type CaseStudy,
   type CaseStudyChapter,
 } from "@/content/case-studies";
+import { gridClass } from "@/lib/utils";
 import {
   PageHero,
   SectionHead,
   IconCard,
   RelatedGrid,
-  FaqAccordion,
+  FaqSection,
   CaseCard,
   CtaBanner,
   CtaActions,
@@ -20,38 +19,33 @@ import {
   Tag,
 } from "@/components/sections/pieces";
 import type { RelatedItem } from "@/components/sections/detail-layout";
+import { HeroPanel } from "@/components/sections/hero-aside";
 
 /**
- * One narrative chapter: prose on one side, supporting cards on the other.
- * Alternating `band` backgrounds give the page a readable challenge → approach
- * → outcome rhythm without three near-identical section blocks.
+ * One narrative chapter: title and prose side by side, then the supporting
+ * points as a joined grid.
  */
 function Chapter({
-  eyebrow,
   title,
   chapter,
-  band,
 }: {
-  eyebrow: string;
   title: string;
   chapter: CaseStudyChapter;
-  band?: boolean;
 }) {
   return (
-    <section className={band ? "band" : undefined}>
-      <div className="container-wide container">
-        <SectionHead eyebrow={eyebrow} title={title} />
-        <Reveal>
-          <p className="case-chapter-body">{chapter.body}</p>
-        </Reveal>
+    <section>
+      <div className="container">
+        <div className="split chapter-intro">
+          <h2>{title}</h2>
+          <p>{chapter.body}</p>
+        </div>
         <div className="grid-3 grid">
-          {chapter.points.map((p, i) => (
+          {chapter.points.map((p) => (
             <IconCard
               key={p.title}
               icon={p.icon}
               title={p.title}
               body={p.body}
-              delay={i * 0.05}
             />
           ))}
         </div>
@@ -61,7 +55,7 @@ function Chapter({
 }
 
 /**
- * Case-study detail template. Reads as a narrative: hero → outcome metrics →
+ * Case-study detail template. Reads as a narrative: hero with outcome metrics →
  * challenge → approach → outcome → technologies → the services and industries
  * the engagement drew on → related studies → CTA. Optional sections hide when
  * their data is absent, so a lightly-authored record still renders cleanly.
@@ -86,58 +80,32 @@ export function CaseStudyLanding({
     <>
       <PageHero
         crumbs={crumbs}
-        eyebrow={study.category}
         title={study.title}
         lead={study.intro}
-      />
-
-      {/* Outcome metrics + who it was for, lifted to the top: the reader's first
-          question is what changed, not how. */}
-      <section style={{ paddingTop: 0 }}>
-        <div className="container">
-          <Reveal className="panel case-summary">
-            <div className="case-summary-who">
-              <span className="ico">
-                <Ico name={study.icon} />
-              </span>
-              <div>
-                <span className="eyebrow">Client</span>
-                <p className="case-client">{study.client}</p>
-              </div>
-            </div>
+        actions={<CtaActions />}
+        aside={
+          <HeroPanel title={study.client}>
             <div className="case-metrics">
               {study.metrics.map((m) => (
                 <MetricStat key={m.label} value={m.value} label={m.label} />
               ))}
             </div>
-          </Reveal>
-          <p className="case-disclosure">{CASE_STUDY_DISCLOSURE}</p>
-          <CtaActions />
-        </div>
-      </section>
+            <p className="case-disclosure">{CASE_STUDY_DISCLOSURE}</p>
+          </HeroPanel>
+        }
+      />
 
       <Chapter
-        eyebrow="Challenge"
         title="The problem we were brought in to solve"
         chapter={study.challenge}
-        band
       />
-      <Chapter
-        eyebrow="Approach"
-        title="How we built it"
-        chapter={study.approach}
-      />
-      <Chapter
-        eyebrow="Outcome"
-        title="What shipping it changed"
-        chapter={study.outcome}
-        band
-      />
+      <Chapter title="How we built it" chapter={study.approach} />
+      <Chapter title="What shipping it changed" chapter={study.outcome} />
 
       {study.technologies && study.technologies.length > 0 ? (
         <section>
           <div className="container">
-            <SectionHead eyebrow="Technologies" title="What we built it with">
+            <SectionHead title="What we built it with">
               The stack chosen for this engagement — picked to fit the job.
             </SectionHead>
             <div className="chips">
@@ -151,47 +119,35 @@ export function CaseStudyLanding({
 
       {services.length > 0 ? (
         <RelatedGrid
-          eyebrow="Services"
           title="Services this engagement drew on"
           items={services}
         />
       ) : null}
 
       {industries.length > 0 ? (
-        <RelatedGrid
-          eyebrow="Industries"
-          title="Where this work applies"
-          items={industries}
-        />
+        <RelatedGrid title="Where this work applies" items={industries} />
       ) : null}
 
       {study.faqs && study.faqs.length > 0 ? (
-        <section className="band">
-          <div className="container">
-            <SectionHead eyebrow="FAQ" title="Frequently asked questions" />
-            <FaqAccordion items={study.faqs} />
-          </div>
-        </section>
+        <FaqSection title="Frequently asked questions" items={study.faqs} />
       ) : null}
 
       {related.length > 0 ? (
         <section>
-          <div className="container-wide container">
-            <SectionHead eyebrow="More work" title="Related case studies">
+          <div className="container">
+            <SectionHead title="Related case studies">
               Other engagements that tackle a similar shape of problem.
             </SectionHead>
-            <div className="grid-3 grid">
-              {related.map((c, i) => (
+            <div className={gridClass(related.length)}>
+              {related.map((c) => (
                 <CaseCard
                   key={c.slug}
-                  icon={c.icon}
                   title={c.title}
                   client={c.client}
                   category={c.category}
                   summary={c.summary}
                   metrics={c.metrics}
                   href={caseStudyHref(c.slug)}
-                  delay={i * 0.05}
                 />
               ))}
             </div>

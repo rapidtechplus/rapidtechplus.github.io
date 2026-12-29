@@ -10,11 +10,11 @@
 import { CONTACT_HREF, SITE_URL } from "@/config/site";
 import type { MegaItem, NavLink } from "@/content/types";
 import { aiMenu } from "@/content/ai";
-import { services, servicesMenu } from "@/content/services";
+import { servicesMenu } from "@/content/services";
 import { hireCategories, hireRoles } from "@/content/hire";
 import { solutionMenuColumns } from "@/content/solutions";
-import { industriesMenu } from "@/content/industries";
-import { caseStudies, caseStudiesMenu } from "@/content/case-studies";
+import { industriesMenu, industrySectors } from "@/content/industries";
+import { caseStudiesMenu } from "@/content/case-studies";
 import { companyMenu } from "@/content/company";
 
 // Re-export shared content types so existing `@/content/site` importers keep
@@ -190,13 +190,9 @@ export const footerColumns: { title: string; links: NavLink[] }[] = [
   },
   {
     title: "Industries",
-    links: [
-      { label: "Healthcare", href: "/industries" },
-      { label: "FinTech", href: "/industries" },
-      { label: "Manufacturing", href: "/industries" },
-      { label: "Retail & eCommerce", href: "/industries" },
-      { label: "Education", href: "/industries" },
-    ],
+    links: industrySectors
+      .slice(0, 6)
+      .map((s) => ({ label: s.label, href: `/industries/${s.slug}` })),
   },
   {
     title: "Company",
@@ -326,150 +322,6 @@ export const socialLinks: SocialLink[] = [
   { label: "Email", href: `mailto:${site.email}`, icon: "email" },
 ];
 
-/* ---------------------------------------------------------------------------
-   Homepage (Phase 40 — enterprise-light concept). Copy and references for the
-   concept's four sections live here so `app/page.tsx` stays presentational.
-   --------------------------------------------------------------------------- */
-
-export const homeHero = {
-  eyebrow: "AI-native engineering",
-  title: "Software that thinks ahead of your roadmap",
-  /** The one word in `title` that carries the brand accent. */
-  accent: "ahead",
-  lead: "We design and build production-grade software, SaaS platforms and AI-powered systems that help ambitious businesses move faster, work smarter and create real impact.",
-  secondary: { label: "Explore services", href: "/services" },
-  techLabel: "Technologies we work with",
-} as const;
-
-/**
- * Technology badges under the hero actions. Every entry is a technology we
- * build with (`/technologies`) or a service we offer (`/ai`).
- */
-export const homeTech = [
-  { label: "TypeScript", icon: "ts" },
-  { label: "React", icon: "atom" },
-  { label: "Next.js", icon: "next" },
-  { label: "Node.js", icon: "hexagon" },
-  { label: "AI Engineering", icon: "sparkles" },
-] as const;
-
-/**
- * The four services featured on the homepage, in order, by slug. Titles,
- * icons and summaries come from `content/services` so the cards cannot drift
- * from the detail pages they link to.
- */
-const homeServiceSlugs = [
-  "ai-development",
-  "custom-software-development",
-  "cloud-devops",
-  "web-development",
-] as const;
-
-export const homeServiceCards = homeServiceSlugs.flatMap((slug) => {
-  const s = services.find((svc) => svc.slug === slug);
-  return s
-    ? [
-        {
-          icon: s.icon,
-          title: s.title,
-          body: s.summary,
-          href: `/services/${s.slug}`,
-        },
-      ]
-    : [];
-});
-
-/**
- * The study behind the "Featured project" section — the first representative
- * engagement. The section links to its real route; the dashboard beside it
- * is an illustrative product interface, not that client's data.
- */
-export const featuredProject = {
-  eyebrow: "Featured project",
-  title: "Turning complex ideas into powerful products",
-  body: "A closer look at how we help businesses transform challenges into scalable, real-world solutions.",
-  cta: "View case study",
-  study: caseStudies[0],
-  /** Caption that keeps the mockup honest. */
-  note: "Illustrative product interface",
-} as const;
-
-/** Closing call-to-action — the concept's final band. */
-export const homeCta = {
-  eyebrow: "Ready to build what's next?",
-  title: "Let's turn your vision into reality",
-  body: "Share your goals with us and we'll help you find the right approach, technologies and team to make it happen.",
-  secondary: { label: "Schedule a call", href: CONTACT_HREF },
-  points: [
-    {
-      icon: "messages-square",
-      title: "Clear communication",
-      body: "throughout your project",
-    },
-    {
-      icon: "layers",
-      title: "Flexible engagement",
-      body: "models that fit your team",
-    },
-    {
-      icon: "shield-check",
-      title: "Long-term partnership",
-      body: "and support after launch",
-    },
-  ],
-} as const;
-
-export const homeServices = [
-  {
-    icon: "app-window",
-    title: "Custom Web Applications",
-    body: "Bespoke web platforms tailored to your workflows, from dashboards to customer portals.",
-  },
-  {
-    icon: "layout-dashboard",
-    title: "SaaS Product Development",
-    body: "Multi-tenant, subscription-ready products engineered for growth and reliability.",
-  },
-  {
-    icon: "pen-tool",
-    title: "UI/UX Implementation",
-    body: "Pixel-accurate, accessible interfaces that turn designs into polished experiences.",
-  },
-  {
-    icon: "code-xml",
-    title: "Frontend & Backend Engineering",
-    body: "Full-stack development with modern frameworks and robust, scalable APIs.",
-  },
-  {
-    icon: "arrow-left-right",
-    title: "API Integration",
-    body: "Connect your systems to payments, data providers, and third-party services.",
-  },
-  {
-    icon: "refresh-cw",
-    title: "Software Modernization",
-    body: "Refactor and re-platform legacy systems into fast, maintainable applications.",
-  },
-];
-
-export const whyUs = [
-  {
-    icon: "zap",
-    title: "Fast, focused delivery",
-    body: "Lean process, quick iterations, and momentum from day one.",
-  },
-  {
-    icon: "shield-check",
-    title: "Quality & security",
-    body: "Best-practice engineering with security and accessibility built in.",
-  },
-  {
-    icon: "handshake",
-    title: "Long-term partnership",
-    body: "We support what we build and grow alongside your business.",
-  },
-];
-
 export const faqs = [
   {
     q: "What kind of projects does Rapid Tech Plus take on?",
@@ -579,14 +431,17 @@ export const aboutValues = [
 
 export const aboutGlance = [
   {
+    icon: "app-window",
     title: "Software studio",
     body: "Focused on web platforms, SaaS, and custom applications.",
   },
   {
+    icon: "layers",
     title: "Full-stack expertise",
     body: "Design, frontend, backend, and infrastructure under one roof.",
   },
   {
+    icon: "users",
     title: "Client-first delivery",
     body: "Transparent, reviewable progress in logical milestones.",
   },
@@ -646,54 +501,6 @@ export const qualityStandards = [
     icon: "refresh-cw",
     title: "Continuous integration",
     body: "Lint, type-check, and build run on every push so the main branch stays releasable at all times.",
-  },
-];
-
-/** "Why choose us" pillars — value props with a supporting stat. */
-export const whyChoose = [
-  {
-    icon: "sparkles",
-    title: "AI-first by default",
-    body: "AI is woven through how we scope, build, and review — not bolted on as a demo.",
-  },
-  {
-    icon: "zap",
-    title: "Ship in weeks, not quarters",
-    body: "A lean senior team and an accelerated workflow move you from idea to production fast.",
-  },
-  {
-    icon: "shield-check",
-    title: "Engineering you can trust",
-    body: "TypeScript everywhere, tested and reviewed, with security and accessibility built in.",
-  },
-  {
-    icon: "handshake",
-    title: "A partner, not a vendor",
-    body: "We own outcomes, communicate openly, and keep improving what we build with you.",
-  },
-];
-
-/** AI capabilities highlighted on the homepage AI-expertise section. */
-export const aiExpertise = [
-  {
-    icon: "bot",
-    title: "AI Agents",
-    body: "Autonomous assistants that use your tools and data to take real work off your team.",
-  },
-  {
-    icon: "database",
-    title: "RAG & Knowledge",
-    body: "Answers grounded in your own content, with retrieval pipelines you can trust.",
-  },
-  {
-    icon: "plug-zap",
-    title: "LLM & MCP Integration",
-    body: "Language models and MCP servers wired securely into your existing systems.",
-  },
-  {
-    icon: "bot-message-square",
-    title: "Conversational Interfaces",
-    body: "Chatbots and copilots that support customers and streamline internal workflows.",
   },
 ];
 
@@ -910,37 +717,81 @@ export const whyUsPillars = [
   },
 ];
 
-/** Illustrative proof stats shown on the Why Us page (MetricStat cards). */
-export const whyUsStats = [
-  { value: "10+", label: "Years combined senior experience per team" },
-  { value: "100%", label: "TypeScript, tested and reviewed" },
-  { value: "Weeks", label: "Typical time to first production release" },
-  { value: "AI-first", label: "Built into every engagement by default" },
-];
+/** How we compare, row by row. Values follow `whyUsCompareColumns`. */
+export const whyUsCompareColumns = [
+  "AI coding tools alone",
+  "A typical agency",
+  "Rapid Tech Plus",
+] as const;
 
-/** "The difference" — typical agency vs. Rapid Tech Plus. */
-export const whyUsDifference = [
+export const whyUsCompare = [
   {
-    them: "Work handed off to rotating junior teams",
-    us: "Senior engineers and designers on your product start to finish",
+    aspect: "Who checks the code",
+    values: [
+      "You",
+      "Their team, often out of sight",
+      "A senior engineer, on every change",
+    ],
   },
   {
-    them: "Big-bang delivery with a reveal at the end",
-    us: "Reviewable increments you can steer every week",
+    aspect: "How you follow progress",
+    values: [
+      "Whatever you generate that day",
+      "Often a reveal near the end",
+      "Working increments you can steer",
+    ],
   },
   {
-    them: "AI treated as a bolt-on feature",
-    us: "AI woven through delivery and into what we build",
+    aspect: "Where AI fits",
+    values: [
+      "It writes, you find the mistakes",
+      "Varies, and is rarely explained",
+      "It drafts, engineers decide",
+    ],
   },
   {
-    them: "Quality and accessibility as an afterthought",
-    us: "Testing, security, and a11y built into every sprint",
+    aspect: "Testing and accessibility",
+    values: [
+      "Up to you",
+      "Often left to the last phase",
+      "Part of every increment",
+    ],
   },
   {
-    them: "Code you can't maintain after launch",
-    us: "Clean, documented systems your team can own",
+    aspect: "What you are left with",
+    values: [
+      "Code nobody may fully understand",
+      "Depends on the contract",
+      "Documented systems your team can own",
+    ],
   },
-];
+  {
+    aspect: "After launch",
+    values: [
+      "You are on your own",
+      "Often a new contract",
+      "We keep improving it",
+    ],
+  },
+] as const;
+
+/** Who we suit, and who we don't. */
+export const whyUsFit = {
+  good: [
+    "You want a partner past launch, not a one-off build",
+    "Someone on your side can make product decisions",
+    "You would rather see work in progress than a big reveal",
+    "You want AI used where it helps, with people checking it",
+    "You care about tests, security and accessibility",
+  ],
+  bad: [
+    "The lowest hourly rate decides it",
+    "You need every detail fixed before anyone starts",
+    "You want AI output shipped without review",
+    "Nobody has time for regular check-ins",
+    "You would prefer not to hear from us until the end",
+  ],
+} as const;
 
 export const whyUsFaqs = [
   {

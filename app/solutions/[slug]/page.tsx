@@ -76,7 +76,6 @@ export default async function SolutionDetailPage({ params }: Params) {
           { label: "Solutions", href: "/solutions" },
           { label: solution.label },
         ]}
-        eyebrow={solution.category}
         title={solution.title}
         lead={solution.intro}
         overview={solution.overview}
@@ -84,7 +83,6 @@ export default async function SolutionDetailPage({ params }: Params) {
         capabilitiesTitle="What we deliver"
         faqs={solutionFaqs}
         related={related}
-        relatedEyebrow="Related solutions"
         relatedTitle={`More ${solution.category.toLowerCase()}`}
         cta={{
           title: "Ready to solve this together?",

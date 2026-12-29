@@ -4,8 +4,6 @@ import "./globals.css";
 import { Nav } from "@/components/layout/nav";
 import { Footer } from "@/components/layout/footer";
 import { ThemeProvider } from "@/components/theme-provider";
-import { Background } from "@/components/background";
-import { PointerSheen } from "@/components/pointer-sheen";
 import { JsonLd } from "@/components/seo/json-ld";
 import { organizationJsonLd, websiteJsonLd } from "@/lib/structured-data";
 import { site } from "@/content/site";
@@ -65,13 +63,9 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html
-      lang="en"
-      className={inter.variable}
-      suppressHydrationWarning
-    >
+    <html lang="en" className={inter.variable} suppressHydrationWarning>
       <head>
-        <meta name="theme-color" content="#f6f8fb" />
+        <meta name="theme-color" content="#ffffff" />
         {/* Site-wide nodes. Pages reference these by `@id` instead of repeating them. */}
         <JsonLd data={organizationJsonLd} />
         <JsonLd data={websiteJsonLd} />
@@ -81,9 +75,11 @@ export default function RootLayout({
             class and ignores any stored preference. The dark token set and
             `ThemeToggle` stay in the codebase so dark can be re-enabled by
             dropping this prop and restoring the footer switch. */}
-        <ThemeProvider attribute="class" defaultTheme="light" forcedTheme="light">
-          <Background />
-          <PointerSheen />
+        <ThemeProvider
+          attribute="class"
+          defaultTheme="light"
+          forcedTheme="light"
+        >
           <a className="skip-link" href="#main">
             Skip to content
           </a>

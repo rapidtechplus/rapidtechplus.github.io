@@ -1,8 +1,11 @@
 import type { Metadata } from "next";
-import { PageHero, IconCard, CtaBanner } from "@/components/sections/pieces";
-import { solutions } from "@/content/solutions";
+import { PageHero, CtaBanner } from "@/components/sections/pieces";
+import { solutionMenuColumns, solutions } from "@/content/solutions";
 import { JsonLd } from "@/components/seo/json-ld";
 import { collectionPageJsonLd, toListItems } from "@/lib/structured-data";
+import { HeroIndex } from "@/components/sections/hero-aside";
+import { Directory } from "@/components/sections/directory";
+import { slugify } from "@/lib/utils";
 
 const description =
   "AI agents, workflow and business automation, cloud solutions, data integrations, and managed delivery — outcome-focused solutions from Rapid Tech Plus.";
@@ -26,29 +29,22 @@ export default function SolutionsPage() {
       />
       <PageHero
         crumbs={[{ label: "Home", href: "/" }, { label: "Solutions" }]}
-        eyebrow="Solutions"
-        title={
-          <>
-            AI-powered solutions that{" "}
-            <span className="grad-text">do the work</span>
-          </>
-        }
+        title="AI-powered solutions that do the work"
         lead="Beyond building software, we solve business problems — pairing senior engineering with AI and automation to remove manual work and unlock new capabilities."
+        aside={
+          <HeroIndex
+            title="Solutions by goal"
+            items={solutionMenuColumns.map((c) => ({
+              label: c.title,
+              href: `#${slugify(c.title)}`,
+            }))}
+          />
+        }
       />
 
-      <section style={{ paddingTop: "clamp(24px,4vw,48px)" }}>
-        <div className="container-wide container">
-          <div className="grid-3 grid">
-            {solutions.map((s) => (
-              <IconCard
-                key={s.title}
-                icon={s.icon}
-                title={s.title}
-                body={s.body}
-                href={s.href}
-              />
-            ))}
-          </div>
+      <section>
+        <div className="container">
+          <Directory groups={solutionMenuColumns} />
         </div>
       </section>
 

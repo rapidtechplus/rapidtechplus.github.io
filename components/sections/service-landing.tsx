@@ -1,6 +1,5 @@
 import type { ReactNode } from "react";
-import { Reveal } from "@/components/reveal";
-import { Ico } from "@/components/icon";
+import { gridClass } from "@/lib/utils";
 import type { Crumb } from "@/components/sections/breadcrumbs";
 import type { Feature, Faq } from "@/content/types";
 import { caseStudyHref, type CaseStudy } from "@/content/case-studies";
@@ -9,7 +8,8 @@ import {
   SectionHead,
   IconCard,
   RelatedGrid,
-  FaqAccordion,
+  FaqSection,
+  FeatureList,
   CaseCard,
   CtaBanner,
   CtaActions,
@@ -21,6 +21,7 @@ import {
   SectionNav,
   type SectionLink,
 } from "@/components/sections/section-nav";
+import { EngagementFacts } from "@/components/sections/hero-aside";
 
 type ProcessStep = { icon: string; title: string; body: string };
 
@@ -35,7 +36,6 @@ type ProcessStep = { icon: string; title: string; body: string };
  */
 export function ServiceLanding({
   crumbs,
-  eyebrow,
   title,
   lead,
   overview,
@@ -54,8 +54,7 @@ export function ServiceLanding({
   assistant,
 }: {
   crumbs: Crumb[];
-  eyebrow: string;
-  title: ReactNode;
+  title: string;
   lead?: ReactNode;
   overview?: ReactNode;
   overviewTitle: string;
@@ -86,10 +85,10 @@ export function ServiceLanding({
     <>
       <PageHero
         crumbs={crumbs}
-        eyebrow={eyebrow}
         title={title}
         lead={lead}
         actions={<CtaActions />}
+        aside={<EngagementFacts tools={technologies} />}
       />
 
       <SectionNav sections={sections} />
@@ -97,49 +96,29 @@ export function ServiceLanding({
       {/* Overview + what we deliver */}
       <section id="overview">
         <div className="split container">
-          <Reveal>
-            <span className="eyebrow">Overview</span>
+          <div>
             <h2>{overviewTitle}</h2>
             {overview ? <p>{overview}</p> : null}
-          </Reveal>
-          <Reveal className="panel" delay={0.1}>
-            {capabilities.map((c, i) => (
-              <div
-                className="feature"
-                key={c.title}
-                style={
-                  i < capabilities.length - 1 ? { marginBottom: 22 } : undefined
-                }
-              >
-                <span className="check">
-                  <Ico name={c.icon} />
-                </span>
-                <div>
-                  <h3>{c.title}</h3>
-                  <p>{c.body}</p>
-                </div>
-              </div>
-            ))}
-          </Reveal>
+          </div>
+          <FeatureList items={capabilities} />
         </div>
       </section>
 
       {/* Business problems solved */}
       {problems && problems.length > 0 ? (
-        <section id="problems" className="band">
-          <div className="container-wide container">
-            <SectionHead eyebrow="Business problems" title="Problems we solve">
+        <section id="problems">
+          <div className="container">
+            <SectionHead title="Problems we solve">
               Where teams get stuck — and where this service makes the
               difference.
             </SectionHead>
             <div className="grid-3 grid">
-              {problems.map((p, i) => (
+              {problems.map((p) => (
                 <IconCard
                   key={p.title}
                   icon={p.icon}
                   title={p.title}
                   body={p.body}
-                  delay={i * 0.05}
                 />
               ))}
             </div>
@@ -151,7 +130,7 @@ export function ServiceLanding({
       {technologies && technologies.length > 0 ? (
         <section id="stack">
           <div className="container">
-            <SectionHead eyebrow="Technologies" title="Our toolkit">
+            <SectionHead title="Our toolkit">
               A modern, proven stack chosen to fit the job — not the other way
               round.
             </SectionHead>
@@ -165,10 +144,9 @@ export function ServiceLanding({
       ) : null}
 
       {/* Development process — scroll-told */}
-      <section id="process" className="band">
-        <div className="container-wide container">
+      <section id="process">
+        <div className="container">
           <ProcessScroll
-            eyebrow="How we work"
             title="Our development process"
             lead="A clear, collaborative path from first conversation to launch and beyond."
             steps={process}
@@ -180,18 +158,17 @@ export function ServiceLanding({
       {/* Benefits */}
       {benefits && benefits.length > 0 ? (
         <section id="benefits">
-          <div className="container-wide container">
-            <SectionHead eyebrow="Benefits" title="What you get out of it">
+          <div className="container">
+            <SectionHead title="What you get out of it">
               The outcomes this service is built to deliver for your business.
             </SectionHead>
             <div className="grid-3 grid">
-              {benefits.map((b, i) => (
+              {benefits.map((b) => (
                 <IconCard
                   key={b.title}
                   icon={b.icon}
                   title={b.title}
                   body={b.body}
-                  delay={i * 0.05}
                 />
               ))}
             </div>
@@ -201,32 +178,26 @@ export function ServiceLanding({
 
       {/* Industries */}
       {industries && industries.length > 0 ? (
-        <RelatedGrid
-          eyebrow="Industries"
-          title="Industries we serve"
-          items={industries}
-        />
+        <RelatedGrid title="Industries we serve" items={industries} />
       ) : null}
 
       {/* Case studies */}
       {caseStudies && caseStudies.length > 0 ? (
         <section id="proof">
-          <div className="container-wide container">
-            <SectionHead eyebrow="Proof" title="Related case studies">
+          <div className="container">
+            <SectionHead title="Related case studies">
               Representative engagements that put this work into practice.
             </SectionHead>
-            <div className="grid-3 grid">
-              {caseStudies.map((c, i) => (
+            <div className={gridClass(caseStudies.length)}>
+              {caseStudies.map((c) => (
                 <CaseCard
                   key={c.slug}
-                  icon={c.icon}
                   title={c.title}
                   client={c.client}
                   category={c.category}
                   summary={c.summary}
                   metrics={c.metrics}
                   href={caseStudyHref(c.slug)}
-                  delay={i * 0.05}
                 />
               ))}
             </div>
@@ -236,21 +207,12 @@ export function ServiceLanding({
 
       {/* FAQs */}
       {faqs && faqs.length > 0 ? (
-        <section id="faq" className="band">
-          <div className="container">
-            <SectionHead eyebrow="FAQ" title="Frequently asked questions" />
-            <FaqAccordion items={faqs} />
-          </div>
-        </section>
+        <FaqSection title="Frequently asked questions" items={faqs} />
       ) : null}
 
       {/* Related services */}
       {related && related.length > 0 ? (
-        <RelatedGrid
-          eyebrow="Related services"
-          title={relatedTitle ?? "More services"}
-          items={related}
-        />
+        <RelatedGrid title={relatedTitle ?? "More services"} items={related} />
       ) : null}
 
       <CtaBanner title={cta.title} body={cta.body} />

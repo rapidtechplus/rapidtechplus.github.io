@@ -10,7 +10,7 @@
 | Styling    | Tailwind CSS v4                      |
 | Components | shadcn/ui pattern (local primitives) |
 | Icons      | lucide-react                         |
-| Animation  | motion (Framer Motion successor)     |
+| Animation  | CSS only                             |
 | Quality    | ESLint, Prettier, Husky, lint-staged |
 | Hosting    | GitHub Pages via GitHub Actions      |
 

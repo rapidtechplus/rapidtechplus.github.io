@@ -1,18 +1,28 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
-import { site } from "@/content/site";
+import { useEffect, useState, type FormEvent } from "react";
+import { readBrief } from "@/lib/brief";
 
 /**
  * Static, backend-free contact form. On submit it composes a mailto: link
  * with the message pre-filled and hands off to the visitor's email client —
- * no server or third-party service required.
+ * no server or third-party service required. A brief started on the homepage
+ * is picked up from session storage and fills the message field.
  */
-export function ContactForm() {
+export function ContactForm({ email: inbox }: { email: string }) {
   const [error, setError] = useState<string | null>(null);
   // Keys the error element so its shake animation replays on every failed
   // attempt, not just the first.
   const [attempt, setAttempt] = useState(0);
+  const [message, setMessage] = useState("");
+  const [fromBrief, setFromBrief] = useState(false);
+
+  useEffect(() => {
+    const brief = readBrief();
+    if (!brief) return;
+    setMessage(`Project type: ${brief.type}\n\n${brief.text}`.trim());
+    setFromBrief(true);
+  }, []);
 
   function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -20,9 +30,9 @@ export function ContactForm() {
     const data = new FormData(form);
     const name = String(data.get("name") ?? "").trim();
     const email = String(data.get("email") ?? "").trim();
-    const message = String(data.get("message") ?? "").trim();
+    const text = message.trim();
 
-    if (!name || !email || !message) {
+    if (!name || !email || !text) {
       setError("Please fill in your name, email, and message.");
       setAttempt((n) => n + 1);
       return;
@@ -31,9 +41,9 @@ export function ContactForm() {
 
     const subject = encodeURIComponent(`New enquiry from ${name}`);
     const body = encodeURIComponent(
-      `Name: ${name}\nEmail: ${email}\n\n${message}`,
+      `Name: ${name}\nEmail: ${email}\n\n${text}`,
     );
-    window.location.href = `mailto:${site.email}?subject=${subject}&body=${body}`;
+    window.location.href = `mailto:${inbox}?subject=${subject}&body=${body}`;
   }
 
   return (
@@ -66,29 +76,27 @@ export function ContactForm() {
           id="message"
           name="message"
           required
+          rows={7}
+          value={message}
+          onChange={(e) => setMessage(e.target.value)}
+          aria-describedby={fromBrief ? "message-note" : undefined}
           placeholder="Briefly describe your project or question…"
         />
+        {fromBrief ? (
+          <p id="message-note" className="field-note">
+            Filled in from the brief you started. Edit anything you like.
+          </p>
+        ) : null}
       </div>
       {error ? (
         <p key={attempt} className="form-error" role="alert">
           {error}
         </p>
       ) : null}
-      <button
-        className="btn btn-primary"
-        type="submit"
-        style={{ width: "100%", justifyContent: "center" }}
-      >
+      <button className="btn btn-primary btn-lg btn-block" type="submit">
         Send message
       </button>
-      <p
-        style={{
-          fontSize: ".82rem",
-          color: "var(--text-dim)",
-          margin: "14px 0 0",
-          textAlign: "center",
-        }}
-      >
+      <p className="field-note">
         This opens your email app with the message pre-filled. You can also
         email us directly.
       </p>

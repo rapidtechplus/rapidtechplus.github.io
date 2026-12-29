@@ -57,7 +57,7 @@ export function Footer() {
 
   return (
     <footer className="footer surface-dark">
-      <div className="container-full footer-shell container">
+      <div className="footer-shell container">
         {/* Masthead — brand lockup + newsletter capture spanning the full width. */}
         <div className="footer-masthead">
           <div className="foot-brand">
@@ -111,9 +111,7 @@ export function Footer() {
           <div className="footer-cols">
             {footerColumns.map((col) => (
               <div key={col.title} className="foot-col">
-                {/* h3, not h4: page sections are h2, so h4 here skips a level
-                    and breaks the document outline for screen-reader users. */}
-                <h3>{col.title}</h3>
+                <h2>{col.title}</h2>
                 <div className="foot-links">
                   {col.links.map((link) => (
                     <FooterLink key={link.label} link={link} />
@@ -122,10 +120,6 @@ export function Footer() {
               </div>
             ))}
           </div>
-        </div>
-
-        <div className="foot-wordmark" aria-hidden>
-          {site.name}
         </div>
 
         <div className="footer-bottom">

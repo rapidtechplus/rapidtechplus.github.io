@@ -8,15 +8,14 @@ export const metadata: Metadata = {
 
 export default function NotFound() {
   return (
-    <section className="page-hero" style={{ paddingTop: "16vh" }}>
+    <section className="page-hero page-hero-status">
       <div className="container">
-        <span className="eyebrow">Error 404</span>
         <h1>This page couldn&apos;t be found</h1>
-        <p>
+        <p className="page-hero-lead">
           The page you&apos;re looking for may have moved or no longer exists.
         </p>
-        <div className="hero-actions" style={{ marginTop: 28 }}>
-          <ButtonLink href="/">Back to home →</ButtonLink>
+        <div className="hero-actions page-hero-actions">
+          <ButtonLink href="/">Back to home</ButtonLink>
           <ButtonLink href="/contact" variant="ghost">
             Contact us
           </ButtonLink>

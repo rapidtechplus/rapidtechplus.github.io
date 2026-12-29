@@ -6,8 +6,8 @@ import { Ico } from "@/components/icon";
 import type { NavLink } from "@/content/site";
 
 /**
- * A single link inside a mega-menu panel. Renders as a card: icon, title,
- * one-line description, and a hover arrow. `soon` items render as a
+ * A single link inside a mega-menu panel. Renders icon, title and
+ * one-line description. `soon` items render as a
  * non-clickable card with a "Soon" pill so intended IA shows without dead links.
  *
  * Shared by every panel variant (`nav.tsx`) and the company sidebar
@@ -38,11 +38,6 @@ export function MegaLink({
         </span>
         {link.desc && <span className="mega-link-desc">{link.desc}</span>}
       </span>
-      {!link.soon && (
-        <span className="mega-link-arrow" aria-hidden>
-          →
-        </span>
-      )}
     </>
   );
 

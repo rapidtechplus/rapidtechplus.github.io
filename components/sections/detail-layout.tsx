@@ -1,6 +1,4 @@
 import type { ReactNode } from "react";
-import { Reveal } from "@/components/reveal";
-import { Ico } from "@/components/icon";
 import type { Crumb } from "@/components/sections/breadcrumbs";
 import type { Feature, Faq } from "@/content/types";
 import {
@@ -8,9 +6,12 @@ import {
   SectionHead,
   IconCard,
   RelatedGrid,
-  FaqAccordion,
+  FaqSection,
+  CtaActions,
   CtaBanner,
+  FeatureList,
 } from "@/components/sections/pieces";
+import { EngagementFacts } from "@/components/sections/hero-aside";
 
 export type RelatedItem = {
   icon: string;
@@ -28,85 +29,60 @@ export type RelatedItem = {
  */
 export function DetailLayout({
   crumbs,
-  eyebrow,
   title,
   lead,
   overview,
   capabilities,
-  capabilitiesEyebrow = "What's included",
   capabilitiesTitle,
   faqs,
   related,
-  relatedEyebrow = "Related",
   relatedTitle,
   cta,
   assistant,
 }: {
   crumbs: Crumb[];
-  eyebrow: string;
-  title: ReactNode;
+  title: string;
   lead?: ReactNode;
   overview?: ReactNode;
   capabilities: Feature[];
-  capabilitiesEyebrow?: string;
   capabilitiesTitle: string;
   faqs?: Faq[];
   related?: RelatedItem[];
-  relatedEyebrow?: string;
   relatedTitle?: string;
   cta: { title: string; body: string };
   assistant?: ReactNode;
 }) {
   return (
     <>
-      <PageHero crumbs={crumbs} eyebrow={eyebrow} title={title} lead={lead} />
+      <PageHero
+        crumbs={crumbs}
+        title={title}
+        lead={lead}
+        actions={<CtaActions />}
+        aside={<EngagementFacts />}
+      />
 
       {overview ? (
-        <section style={{ paddingTop: "clamp(24px,4vw,48px)" }}>
+        <section>
           <div className="split container">
-            <Reveal>
-              <span className="eyebrow">Overview</span>
+            <div>
               <h2>{capabilitiesTitle}</h2>
               <p>{overview}</p>
-            </Reveal>
-            <Reveal className="panel" delay={0.1}>
-              {capabilities.map((c, i) => (
-                <div
-                  className="feature"
-                  key={c.title}
-                  style={
-                    i < capabilities.length - 1
-                      ? { marginBottom: 22 }
-                      : undefined
-                  }
-                >
-                  <span className="check">
-                    <Ico name={c.icon} />
-                  </span>
-                  <div>
-                    <h3>{c.title}</h3>
-                    <p>{c.body}</p>
-                  </div>
-                </div>
-              ))}
-            </Reveal>
+            </div>
+            <FeatureList items={capabilities} />
           </div>
         </section>
       ) : (
-        <section style={{ paddingTop: "clamp(24px,4vw,48px)" }}>
-          <div className="container-wide container">
-            <SectionHead
-              eyebrow={capabilitiesEyebrow}
-              title={capabilitiesTitle}
-            />
+        <section>
+          <div className="container">
+            <SectionHead title={capabilitiesTitle} />
             <div className="grid-3 grid">
-              {capabilities.map((c, i) => (
+              {capabilities.map((c) => (
                 <IconCard
                   key={c.title}
                   icon={c.icon}
                   title={c.title}
                   body={c.body}
-                  delay={i * 0.05}
                 />
               ))}
             </div>
@@ -115,20 +91,11 @@ export function DetailLayout({
       )}
 
       {faqs && faqs.length > 0 ? (
-        <section className="band">
-          <div className="container">
-            <SectionHead eyebrow="FAQ" title="Frequently asked questions" />
-            <FaqAccordion items={faqs} />
-          </div>
-        </section>
+        <FaqSection title="Frequently asked questions" items={faqs} />
       ) : null}
 
       {related && related.length > 0 ? (
-        <RelatedGrid
-          eyebrow={relatedEyebrow}
-          title={relatedTitle ?? "Related"}
-          items={related}
-        />
+        <RelatedGrid title={relatedTitle ?? "Related"} items={related} />
       ) : null}
 
       <CtaBanner title={cta.title} body={cta.body} />

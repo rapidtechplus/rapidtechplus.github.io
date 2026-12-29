@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { Ico } from "@/components/icon";
-import { Reveal } from "@/components/reveal";
 import { ButtonLink } from "@/components/ui/button";
 import {
   PageHero,
@@ -32,39 +31,37 @@ export default function EngineeringPage() {
           { label: "Home", href: "/" },
           { label: "Engineering & Culture" },
         ]}
-        eyebrow="Engineering & Culture"
-        title={
-          <>
-            Software built with{" "}
-            <span className="grad-text">discipline and care</span>
-          </>
-        }
+        title="Software built with discipline and care"
         lead="Type-safe, tested, reviewed, and shipped in small increments — by a small, senior, remote-first team that moves fast without cutting corners."
       />
 
-      <section style={{ paddingTop: "clamp(24px,4vw,48px)" }}>
-        <div className="container-wide container">
-          <SectionHead
-            eyebrow="How we build"
-            title="Practices behind every release"
-          />
+      <section>
+        <div className="container">
+          <SectionHead title="Practices behind every release" />
           <div className="grid-3 grid">
             {engineeringPractices.map((p) => (
-              <IconCard key={p.title} icon={p.icon} title={p.title} body={p.body} />
+              <IconCard
+                key={p.title}
+                icon={p.icon}
+                title={p.title}
+                body={p.body}
+              />
             ))}
           </div>
         </div>
       </section>
 
-      <section style={{ background: "var(--bg-elev)" }}>
-        <div className="container-wide container">
-          <SectionHead
-            eyebrow="How we decide"
-            title="Engineering principles"
-          />
+      <section>
+        <div className="container">
+          <SectionHead title="Engineering principles" />
           <div className="grid-2 grid">
             {engineeringPrinciples.map((p) => (
-              <IconCard key={p.title} icon={p.icon} title={p.title} body={p.body} />
+              <IconCard
+                key={p.title}
+                icon={p.icon}
+                title={p.title}
+                body={p.body}
+              />
             ))}
           </div>
         </div>
@@ -72,51 +69,38 @@ export default function EngineeringPage() {
 
       <section>
         <div className="split container">
-          <Reveal>
-            <span className="eyebrow">The quality bar</span>
+          <div>
             <h2>What &ldquo;done&rdquo; means here</h2>
             <p>
               Every change clears the same bar before it ships. It&apos;s how we
-              keep quality high while still moving fast — the standard doesn&apos;t
-              bend under a deadline.
+              keep quality high while still moving fast — the standard
+              doesn&apos;t bend under a deadline.
             </p>
             <div style={{ marginTop: 24 }}>
-              <ButtonLink href="/our-process">See our process →</ButtonLink>
+              <ButtonLink href="/our-process">See our process</ButtonLink>
             </div>
-          </Reveal>
+          </div>
 
-          <Reveal className="panel">
-            {engineeringStandards.map((item, i) => (
-              <div
-                className="feature"
-                key={item}
-                style={
-                  i < engineeringStandards.length - 1
-                    ? { margin: "14px 0" }
-                    : undefined
-                }
-              >
-                <span className="check">
-                  <Ico name="check" />
-                </span>
-                <div>
-                  <h3 style={{ marginBottom: 0 }}>{item}</h3>
-                </div>
-              </div>
+          <ul className="checklist">
+            {engineeringStandards.map((item) => (
+              <li key={item}>
+                <Ico name="check" />
+                {item}
+              </li>
             ))}
-          </Reveal>
+          </ul>
         </div>
       </section>
 
-      <section style={{ background: "var(--bg-elev)" }}>
-        <div className="container-wide container">
-          <SectionHead eyebrow="Our stack" title="Tools we build with">
-            A modern, proven toolkit chosen for reliability and developer speed —
-            not novelty for its own sake.
+      <section>
+        <div className="container">
+          <SectionHead title="Tools we build with">
+            A modern, proven toolkit chosen for reliability and developer speed
+            — not novelty for its own sake.
           </SectionHead>
           <div className="grid-2 grid">
             {techGroups.map((group) => (
-              <Reveal className="panel" key={group.title}>
+              <div className="panel" key={group.title}>
                 <h3>{group.title}</h3>
                 <div className="chips" style={{ marginTop: 16 }}>
                   {group.items.map((item) => (
@@ -125,40 +109,44 @@ export default function EngineeringPage() {
                     </span>
                   ))}
                 </div>
-              </Reveal>
+              </div>
             ))}
           </div>
         </div>
       </section>
 
       <section>
-        <div className="container-wide container">
-          <SectionHead
-            eyebrow="How we work"
-            title="The principles behind the team"
-          >
+        <div className="container">
+          <SectionHead title="The principles behind the team">
             The same care we put into the code goes into how the team runs.
           </SectionHead>
           <div className="grid-3 grid">
             {culturePrinciples.map((p) => (
-              <IconCard key={p.title} icon={p.icon} title={p.title} body={p.body} />
+              <IconCard
+                key={p.title}
+                icon={p.icon}
+                title={p.title}
+                body={p.body}
+              />
             ))}
           </div>
         </div>
       </section>
 
-      <section style={{ background: "var(--bg-elev)" }}>
-        <div className="container-wide container">
-          <SectionHead
-            eyebrow="In practice"
-            title="Everyday habits that make it real"
-          >
-            Culture isn&apos;t a poster on a wall — it&apos;s the small rituals we
-            repeat every week.
+      <section>
+        <div className="container">
+          <SectionHead title="Everyday habits that make it real">
+            Culture isn&apos;t a poster on a wall — it&apos;s the small rituals
+            we repeat every week.
           </SectionHead>
           <div className="grid-2 grid">
             {cultureRituals.map((r) => (
-              <IconCard key={r.title} icon={r.icon} title={r.title} body={r.body} />
+              <IconCard
+                key={r.title}
+                icon={r.icon}
+                title={r.title}
+                body={r.body}
+              />
             ))}
           </div>
         </div>

@@ -78,20 +78,13 @@ export default async function IndustryDetailPage({ params }: Params) {
           { label: "Industries", href: "/industries" },
           { label: industry.label },
         ]}
-        eyebrow="Industries"
-        title={
-          <>
-            {industry.title}{" "}
-            <span className="grad-text">software development</span>
-          </>
-        }
+        title={`${industry.title} software development`}
         lead={industry.intro}
         overview={industry.overview}
         capabilities={industry.capabilities}
         capabilitiesTitle={`What we build for ${industry.label.toLowerCase()}`}
         faqs={industryFaqs}
         related={related}
-        relatedEyebrow="More industries"
         relatedTitle="Other sectors we serve"
         cta={{
           title: `Building software for ${industry.label.toLowerCase()}?`,

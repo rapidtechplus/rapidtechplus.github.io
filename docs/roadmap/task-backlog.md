@@ -2369,7 +2369,8 @@ first, then the same language on every route. Audit context:
       7 widths = 14 loads, 0 overflow, 0 console errors. To settle: flip or
       keep `HOME_VARIANT`, delete the losing `home-*.tsx`, the preview
       route and (for classic) `CapabilityBento` + the CSS section
-- [ ] Owner: choose between the concept and classic homepages
+- [x] Owner: choose between the concept and classic homepages — superseded:
+      Phase 44 replaced both
 - [ ] Owner: slogan decision ("AI-Native Engineering" vs "The way to web
       presence"); real proof points if stats/testimonials should return;
       confirm the sales/HR inboxes and postal address
@@ -2486,8 +2487,7 @@ it read as a focused professional page.
       loads, 0 horizontal overflow, 0 console errors; `/home-preview`
       reviewed with motion on at 1440 and 375
 - ⚠️ Not verified here: Lighthouse, Firefox/Safari/Edge, real devices
-- [ ] Owner: still to choose between the concept and classic homepages (see
-      Phase 40)
+- [x] Choice between the concept and classic homepages — superseded by Phase 44
 
 ## Phase 43 — Taller header, full lockup in the footer ✅
 
@@ -2514,6 +2514,54 @@ Owner request: a taller header bar, and the header's logo in the footer too.
 - Note: the footer now carries the lockup's "The way to web presence" line,
   so header and footer agree; `site.slogan` ("AI-Native Engineering") still
   feeds the OG cards and Organization JSON-LD — see the open slogan decision
+
+## Phase 44 — Site-wide redesign from the ever.tech review
+
+Owner request: review https://ever.tech/ page by page, adopt what is useful and
+redesign the site accordingly. Review and decisions:
+[`ever-tech-analysis.md`](../design/ever-tech-analysis.md).
+
+- [x] Visual system: flat surfaces, joined grids, no glows / gradient text /
+      particles / eyebrow labels; light theme and Inter kept (owner decisions)
+- [x] Homepage: brief box with a live outline, engagement models compared,
+      services grid, who does what, process, FAQ beside contact, CTA
+- [x] Brief carries over to the contact form (browser storage only, no URL)
+- [x] `PageHero` side panel on hub and detail pages
+- [x] `/services` as rows, `/hire` and `/solutions` as directories, `/why-us`
+      comparison table and fit lists
+- [x] Remove both superseded homepages, `/home-preview` and their styles
+- [x] Verification sweep and docs
+- [x] Removed with it: the `motion` package, `Reveal`, `TextReveal`, the hero
+      scene, the page background and pointer sheen, the mega-menu carousel and
+      the illustrative "Proof, not promises" figures on `/why-us`
+- [x] `/ai` retitled "AI Agents, RAG & Automation" (it shared its title with
+      `/services/ai-development`)
+
+Verified 2026-12-29 on the production export:
+
+- Lint, typecheck and build pass
+- 116 routes × 320/375/768/1024/1280/1440/1920 = 812 checks in Chromium: no
+  overflow, clipped headings, console errors or dead anchors
+- 17 routes at the same widths, and the brief-to-contact flow, in Chrome, Edge,
+  Firefox and Playwright's WebKit
+- axe on 27 routes (light at 1280 and 375, dark tokens at 1280): no violations
+- Keyboard: first 45 tab stops visible with focus shown; Escape closes the
+  mobile menu and returns focus
+- Titles, descriptions, canonicals, OG images, JSON-LD, sitemap and internal
+  links; the brief never enters the URL, with or without JavaScript
+- Compressed weight against Phase 43: JavaScript about 205 → 165 kB, CSS
+  20.7 → 14.3 kB per page
+
+Not verified:
+
+- ⚠️ Lighthouse mobile performance ≥ 95. Accessibility, best practices and SEO
+  scored 100 on four pages, but performance ranged 67–96 on a machine at
+  90–100% CPU from other work. Re-run it on an idle machine or the deployed site
+- ⚠️ Safari on macOS/iOS and real devices
+
+- [ ] Lighthouse mobile performance on an idle machine or the deployed site
+- [ ] Owner: facts for a `/security` page, prices, real projects and team
+      profiles, if any of these should be published (see the review)
 
 ## Phase 6 — Future Expansion (superseded — see Phases A–O above)
 

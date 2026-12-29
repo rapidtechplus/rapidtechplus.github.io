@@ -727,15 +727,9 @@ export const aiProcess = [
   },
 ] as const;
 
-/**
- * The eight-stage capability chain shown on the `/ai` hub — the AI funnel from
- * the section's framing. "Artificial Intelligence" is the hub itself (`/ai`); the rest
- * link to their deep sub-pages.
- */
-export const aiChain: { label: string; href: string }[] = [
-  { label: "Artificial Intelligence", href: "/ai" },
-  ...aiCapabilities.map((c) => ({ label: c.label, href: `/ai/${c.slug}` })),
-];
+/** The usual order teams adopt AI in, shown in the `/ai` hero. */
+export const aiChain: { label: string; href: string }[] =
+  aiCapabilities.map((c) => ({ label: c.label, href: `/ai/${c.slug}` }));
 
 /**
  * The AI mega-menu panel — a flat list of the capabilities, each resolving to
