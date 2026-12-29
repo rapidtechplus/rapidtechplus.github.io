@@ -97,7 +97,6 @@ export default async function HireRolePage({ params }: Params) {
           { label: "Hire Expert", href: "/hire" },
           { label: role.label },
         ]}
-        eyebrow="Hire Expert"
         title={title}
         lead={role.intro}
         overview={role.overview}
@@ -105,7 +104,6 @@ export default async function HireRolePage({ params }: Params) {
         reasons={whyRapidTechPlus}
         skills={role.capabilities}
         skillsTitle="What they bring"
-        models={engagementModels}
         technologies={technologies}
         process={hireProcess}
         faqs={hireFaqs}

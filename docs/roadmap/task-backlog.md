@@ -2515,6 +2515,23 @@ Owner request: a taller header bar, and the header's logo in the footer too.
   so header and footer agree; `site.slogan` ("AI-Native Engineering") still
   feeds the OG cards and Organization JSON-LD — see the open slogan decision
 
+## Phase 44 — Site-wide redesign from the ever.tech review 🔧
+
+Owner request: review https://ever.tech/ page by page, adopt what is useful and
+redesign the site accordingly. Review and decisions:
+[`ever-tech-analysis.md`](../design/ever-tech-analysis.md).
+
+- [ ] Visual system: flat surfaces, joined grids, no glows / gradient text /
+      particles / eyebrow labels; light theme and Inter kept (owner decisions)
+- [ ] Homepage: brief box with a live outline, engagement models compared,
+      services grid, who does what, process, FAQ beside contact, CTA
+- [ ] Brief carries over to the contact form (browser storage only, no URL)
+- [ ] `PageHero` side panel on hub and detail pages
+- [ ] `/services` as rows, `/hire` and `/solutions` as directories, `/why-us`
+      comparison table and fit lists
+- [ ] Remove both superseded homepages, `/home-preview` and their styles
+- [ ] Verification sweep and docs
+
 ## Phase 6 — Future Expansion (superseded — see Phases A–O above)
 
 - [ ] Product detail pages (`generateStaticParams` from `content/`)

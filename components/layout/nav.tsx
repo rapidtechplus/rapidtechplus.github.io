@@ -3,12 +3,12 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { ChevronDown, Menu, X } from "lucide-react";
+import { ChevronDown, ChevronRight, Menu, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Ico } from "@/components/icon";
 import { MegaLink } from "@/components/layout/mega-link";
 import { CompanyMega } from "@/components/layout/company-mega";
-import { CTA_LABEL } from "@/config/site";
+import { CONTACT_HREF, CTA_LABEL } from "@/config/site";
 import { megaMenu, site, type MegaColumn, type MegaItem } from "@/content/site";
 
 /**
@@ -28,10 +28,9 @@ function MenuFoot({
     <div className="mm-foot">
       <Link className="mm-foot-overview" href={item.href} onClick={onNavigate}>
         {item.overview ?? `Explore all ${item.label}`}
-        <span aria-hidden>→</span>
       </Link>
-      <Link className="mm-foot-cta" href="/contact" onClick={onNavigate}>
-        Book a consultation
+      <Link className="mm-foot-cta" href={CONTACT_HREF} onClick={onNavigate}>
+        {CTA_LABEL}
       </Link>
     </div>
   );
@@ -71,9 +70,7 @@ function CategoryRail({
             </span>
           )}
           <span className="mm-rail-label">{cat.title}</span>
-          <span className="mm-rail-arrow" aria-hidden>
-            →
-          </span>
+          <ChevronRight className="mm-rail-arrow" size={16} aria-hidden />
         </button>
       ))}
     </div>
@@ -81,8 +78,8 @@ function CategoryRail({
 }
 
 /**
- * Featured column of a showcase panel — an original abstract motif keyed to the
- * category's icon, its introduction, and the two conversion actions. Re-keyed
+ * Featured column of a showcase panel — the category's icon, its introduction,
+ * and the two conversion actions. Re-keyed
  * on the active category so the fade/slide replays on every switch.
  */
 function FeaturePanel({
@@ -96,12 +93,11 @@ function FeaturePanel({
 }) {
   return (
     <aside className="mm-feature" key={category.title}>
-      <div className="mm-feature-viz" aria-hidden>
-        <span className="mm-feature-orb">
-          {category.icon && <Ico name={category.icon} />}
+      {category.icon && (
+        <span className="mm-feature-ico" aria-hidden>
+          <Ico name={category.icon} />
         </span>
-      </div>
-      <p className="mm-feature-eyebrow">Featured</p>
+      )}
       <h4 className="mm-feature-title">{category.title}</h4>
       {category.blurb && <p className="mm-feature-blurb">{category.blurb}</p>}
       <div className="mm-feature-actions">
@@ -111,10 +107,13 @@ function FeaturePanel({
           onClick={onNavigate}
         >
           Explore {item.label}
-          <span aria-hidden>→</span>
         </Link>
-        <Link className="mm-feature-ghost" href="/contact" onClick={onNavigate}>
-          Book Consultation
+        <Link
+          className="mm-feature-ghost"
+          href={CONTACT_HREF}
+          onClick={onNavigate}
+        >
+          {CTA_LABEL}
         </Link>
       </div>
     </aside>
@@ -355,7 +354,7 @@ export function Nav() {
   return (
     <>
       <header className={cn("nav", scrolled && "is-scrolled")}>
-        <div className="nav-inner container-wide container">
+        <div className="nav-inner container">
           <Link className="brand brand-full" href="/" onClick={close}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
@@ -397,25 +396,19 @@ export function Nav() {
 
             <Link
               className="btn btn-primary nav-cta nav-cta-mobile"
-              href="/contact"
+              href={CONTACT_HREF}
               onClick={close}
             >
               {CTA_LABEL}
-              <span className="btn-arrow" aria-hidden>
-                →
-              </span>
             </Link>
           </nav>
 
           <div className="nav-right">
             <Link
               className="btn btn-primary nav-cta nav-cta-desktop"
-              href="/contact"
+              href={CONTACT_HREF}
             >
               {CTA_LABEL}
-              <span className="btn-arrow" aria-hidden>
-                →
-              </span>
             </Link>
             <button
               ref={toggleRef}

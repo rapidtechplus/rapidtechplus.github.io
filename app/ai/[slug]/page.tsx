@@ -100,7 +100,6 @@ export default async function AiCapabilityPage({ params }: Params) {
           { label: "AI", href: "/ai" },
           { label: capability.label },
         ]}
-        eyebrow="AI"
         title={capability.title}
         lead={capability.intro}
         overview={capability.overview}

@@ -24,13 +24,11 @@ export default function DisclaimerPage() {
 
       <PageHero
         crumbs={[{ label: "Home", href: "/" }, { label: "Disclaimer" }]}
-        eyebrow="Legal"
         title="Disclaimer"
-        container="container-content"
       />
 
-      <section style={{ paddingTop: 0 }}>
-        <div className="prose container-content container">
+      <section>
+        <div className="prose container">
           <p className="updated">Last updated: 29 July 2026</p>
 
           <p>
@@ -60,15 +58,15 @@ export default function DisclaimerPage() {
             example projects, and roles — is illustrative and representative of
             the kind of work we do. Unless a page states otherwise, such content
             does not name specific clients and should not be read as a guarantee
-            of any particular outcome. Results depend on many factors specific to
-            each engagement.
+            of any particular outcome. Results depend on many factors specific
+            to each engagement.
           </p>
 
           <h2>3. External links</h2>
           <p>
             The Site may contain links to other websites or content belonging to
-            or originating from third parties. We do not investigate, monitor, or
-            check such external links for accuracy, adequacy, validity,
+            or originating from third parties. We do not investigate, monitor,
+            or check such external links for accuracy, adequacy, validity,
             reliability, availability, or completeness, and we are not
             responsible for the content of any linked site.
           </p>
@@ -90,10 +88,11 @@ export default function DisclaimerPage() {
 
           <h2>6. Limitation of liability</h2>
           <p>
-            Under no circumstance shall we have any liability to you for any loss
-            or damage of any kind incurred as a result of the use of the Site or
-            reliance on any information provided on the Site. Your use of the
-            Site and your reliance on any information is solely at your own risk.
+            Under no circumstance shall we have any liability to you for any
+            loss or damage of any kind incurred as a result of the use of the
+            Site or reliance on any information provided on the Site. Your use
+            of the Site and your reliance on any information is solely at your
+            own risk.
           </p>
 
           <h2>7. Changes to this disclaimer</h2>

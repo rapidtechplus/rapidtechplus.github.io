@@ -1,12 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Ico } from "@/components/icon";
-import { Reveal } from "@/components/reveal";
 import {
   PageHero,
   SectionHead,
   IconCard,
   CtaBanner,
+  FeatureList,
 } from "@/components/sections/pieces";
 import {
   aboutValues,
@@ -14,10 +13,12 @@ import {
   companyTimeline,
   engineeringPrinciples,
   qualityStandards,
+  site,
 } from "@/content/site";
-import { engagementModels } from "@/content/hire";
 import { JsonLd } from "@/components/seo/json-ld";
 import { webPageJsonLd } from "@/lib/structured-data";
+import { HeroFacts } from "@/components/sections/hero-aside";
+import { EngagementModels } from "@/components/sections/engagement-models";
 
 const description =
   "Rapid Tech Plus is a modern software studio building web platforms, SaaS products, and digital systems for growing businesses.";
@@ -42,20 +43,25 @@ export default function AboutPage() {
 
       <PageHero
         crumbs={[{ label: "Home", href: "/" }, { label: "About" }]}
-        eyebrow="About us"
-        title={
-          <>
-            Building software with{" "}
-            <span className="grad-text">craft and clarity</span>
-          </>
-        }
+        title="Building software with craft and clarity"
         lead="Rapid Tech Plus is a software studio helping growing businesses design, build, and scale modern digital products."
+        aside={
+          <HeroFacts
+            facts={[
+              { label: "Studio", value: site.contact.address },
+              { label: "Working hours", value: site.hours },
+              {
+                label: "Email",
+                value: <a href={`mailto:${site.email}`}>{site.email}</a>,
+              },
+            ]}
+          />
+        }
       />
 
-      <section style={{ paddingTop: "clamp(24px,4vw,48px)" }}>
+      <section>
         <div className="split container">
-          <Reveal>
-            <span className="eyebrow">Our story</span>
+          <div>
             <h2>A modern studio, built on engineering discipline</h2>
             <p>
               Rapid Tech Plus was founded on a simple belief: great software
@@ -68,57 +74,35 @@ export default function AboutPage() {
               existing platform, we bring the technical depth and the practical
               judgment to get it done right.
             </p>
-          </Reveal>
+          </div>
 
-          <Reveal className="panel">
-            <span className="eyebrow">At a glance</span>
-            {aboutGlance.map((g, i) => (
-              <div
-                className="feature"
-                key={g.title}
-                style={
-                  i < aboutGlance.length - 1 ? { margin: "18px 0" } : undefined
-                }
-              >
-                <span className="check">
-                  <Ico name="check" />
-                </span>
-                <div>
-                  <h3>{g.title}</h3>
-                  <p>{g.body}</p>
-                </div>
-              </div>
-            ))}
-          </Reveal>
+          <FeatureList items={aboutGlance} />
         </div>
       </section>
 
       <section>
         <div className="container">
-          <SectionHead
-            eyebrow="Our journey"
-            title="From first commit to AI-native engineering"
-          >
+          <SectionHead title="From first commit to AI-native engineering">
             An honest look at where we&apos;ve come from and where we&apos;re
             headed — milestones, not marketing.
           </SectionHead>
           <div className="milestones">
-            {companyTimeline.map((m, i) => (
-              <Reveal className="milestone" key={m.title} delay={i * 0.05}>
+            {companyTimeline.map((m) => (
+              <div className="milestone" key={m.title}>
                 <span className="milestone-year">{m.year}</span>
                 <div className="milestone-body">
                   <h3>{m.title}</h3>
                   <p>{m.body}</p>
                 </div>
-              </Reveal>
+              </div>
             ))}
           </div>
         </div>
       </section>
 
-      <section style={{ background: "var(--bg-elev)" }}>
-        <div className="container-wide container">
-          <SectionHead eyebrow="What drives us" title="Our values" />
+      <section>
+        <div className="container">
+          <SectionHead title="Our values" />
           <div className="grid-3 grid">
             {aboutValues.map((v) => (
               <IconCard
@@ -133,12 +117,12 @@ export default function AboutPage() {
       </section>
 
       <section>
-        <div className="container-wide container">
-          <SectionHead eyebrow="How we build" title="Engineering principles">
+        <div className="container">
+          <SectionHead title="Engineering principles">
             The technical standards behind every project — the same whether we
             ship a landing page or a platform.
           </SectionHead>
-          <div className="grid-3 grid">
+          <div className="grid-2 grid">
             {engineeringPrinciples.map((p) => (
               <IconCard
                 key={p.title}
@@ -151,12 +135,9 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section style={{ background: "var(--bg-elev)" }}>
-        <div className="container-wide container">
-          <SectionHead
-            eyebrow="Quality standards"
-            title="What we hold ourselves to"
-          >
+      <section>
+        <div className="container">
+          <SectionHead title="What we hold ourselves to">
             Commitments we apply on every engagement. We don&apos;t claim
             certifications we haven&apos;t earned — these are practices,
             verified in our workflow.
@@ -188,24 +169,12 @@ export default function AboutPage() {
       </section>
 
       <section>
-        <div className="container-wide container">
-          <SectionHead
-            eyebrow="Ways to work with us"
-            title="Client engagement models"
-          >
+        <div className="container">
+          <SectionHead title="Client engagement models">
             Flexible ways to bring us in — from extending your team to owning a
             defined outcome end to end.
           </SectionHead>
-          <div className="grid-3 grid">
-            {engagementModels.map((m) => (
-              <IconCard
-                key={m.title}
-                icon={m.icon}
-                title={m.title}
-                body={m.body}
-              />
-            ))}
-          </div>
+          <EngagementModels />
         </div>
       </section>
 

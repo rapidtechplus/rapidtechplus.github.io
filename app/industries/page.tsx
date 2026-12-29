@@ -36,40 +36,33 @@ export default function IndustriesPage() {
       />
       <PageHero
         crumbs={[{ label: "Home", href: "/" }, { label: "Industries" }]}
-        eyebrow="Industries"
-        title={
-          <>
-            Software built for{" "}
-            <span className="grad-text">the way you work</span>
-          </>
-        }
+        title="Software built for the way you work"
         lead="We partner with businesses across industries, adapting our engineering and design to the goals, users, and constraints of each one."
       />
 
-      <section style={{ paddingTop: "clamp(24px,4vw,48px)" }}>
-        <div className="container-wide container">
-          <SectionHead eyebrow="Sectors" title="Industries we build for">
+      <section>
+        <div className="container">
+          <SectionHead title="Industries we build for">
             Deep, sector-specific engineering — each with its own approach to
             workflows, compliance, and integration.
           </SectionHead>
           <div className="grid-3 grid">
-            {industrySectors.map((s, idx) => (
+            {industrySectors.map((s) => (
               <IconCard
                 key={s.slug}
                 icon={s.icon}
                 title={s.label}
                 body={s.summary}
                 href={`/industries/${s.slug}`}
-                delay={idx * 0.04}
               />
             ))}
           </div>
         </div>
       </section>
 
-      <section style={{ background: "var(--bg-elev)" }}>
-        <div className="container-wide container">
-          <SectionHead eyebrow="Who we work with" title="Teams we partner with">
+      <section>
+        <div className="container">
+          <SectionHead title="Teams we partner with">
             Beyond specific sectors, we adapt to the goals and constraints of
             businesses at every stage.
           </SectionHead>

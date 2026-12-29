@@ -1,12 +1,10 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { Reveal } from "@/components/reveal";
-import { Ico } from "@/components/icon";
 import {
   PageHero,
   SectionHead,
   IconCard,
-  FaqAccordion,
+  FaqSection,
+  FeatureList,
   CtaActions,
   CtaBanner,
   TimelineStep,
@@ -20,6 +18,7 @@ import {
   faqPageJsonLd,
   toListItems,
 } from "@/lib/structured-data";
+import { HeroIndex } from "@/components/sections/hero-aside";
 
 export const metadata: Metadata = {
   title: "Artificial Intelligence",
@@ -105,26 +104,22 @@ export default function AiHubPage() {
           { label: "Home", href: "/" },
           { label: "Artificial Intelligence" },
         ]}
-        eyebrow="Artificial Intelligence"
-        title={
-          <>
-            Production AI that does <span className="grad-text">real work</span>
-          </>
-        }
+        title="Production AI that does real work"
         lead="Agents, LLM features, retrieval, and automation — engineered with the guardrails, evaluation, and observability production demands. This is our biggest differentiator, and we build it end to end."
+        actions={<CtaActions />}
+        aside={
+          <HeroIndex
+            title="A common path, start anywhere"
+            ordered
+            items={aiChain}
+          />
+        }
       />
 
-      <section style={{ paddingTop: 0 }}>
-        <div className="container">
-          <CtaActions />
-        </div>
-      </section>
-
       {/* Overview + what makes it different */}
-      <section style={{ paddingTop: "clamp(24px,4vw,48px)" }}>
+      <section>
         <div className="split container">
-          <Reveal>
-            <span className="eyebrow">Overview</span>
+          <div>
             <h2>AI, built to be trusted in production</h2>
             <p>
               Plenty of teams can produce an AI demo. We build AI that survives
@@ -138,84 +133,36 @@ export default function AiHubPage() {
               conversation and we&apos;ll help you find the highest-value place
               to begin.
             </p>
-          </Reveal>
-          <Reveal className="panel" delay={0.1}>
-            {differentiators.map((d, i) => (
-              <div
-                className="feature"
-                key={d.title}
-                style={
-                  i < differentiators.length - 1
-                    ? { marginBottom: 22 }
-                    : undefined
-                }
-              >
-                <span className="check">
-                  <Ico name={d.icon} />
-                </span>
-                <div>
-                  <h3>{d.title}</h3>
-                  <p>{d.body}</p>
-                </div>
-              </div>
-            ))}
-          </Reveal>
+          </div>
+          <FeatureList items={differentiators} />
         </div>
       </section>
 
       {/* Capabilities grid — the funnel, each linking to its deep page */}
-      <section className="band">
-        <div className="container-wide container">
-          <SectionHead eyebrow="Capabilities" title="Our AI capabilities">
+      <section>
+        <div className="container">
+          <SectionHead title="Our AI capabilities">
             A connected set of capabilities — from first integration to
             enterprise rollout. Each is a full engagement in its own right.
           </SectionHead>
           <div className="grid-3 grid">
-            {aiOfferings.map((c, i) => (
+            {aiOfferings.map((c) => (
               <IconCard
                 key={c.href}
                 icon={c.icon}
                 title={c.title}
                 body={c.body}
                 href={c.href}
-                delay={i * 0.05}
               />
             ))}
           </div>
         </div>
       </section>
 
-      {/* The AI capability chain */}
+      {/* How we build AI */}
       <section>
         <div className="container">
-          <SectionHead eyebrow="The path" title="How the capabilities connect">
-            Teams typically move along this path — but you can start anywhere
-            that delivers value fastest.
-          </SectionHead>
-          <div className="chips" style={{ justifyContent: "center" }}>
-            {aiChain.map((stage, i) => (
-              <span
-                key={stage.href + i}
-                style={{ display: "inline-flex", alignItems: "center", gap: 8 }}
-              >
-                <Link href={stage.href} className="chip">
-                  {stage.label}
-                </Link>
-                {i < aiChain.length - 1 ? (
-                  <span aria-hidden style={{ opacity: 0.5 }}>
-                    →
-                  </span>
-                ) : null}
-              </span>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* How we build AI */}
-      <section className="band">
-        <div className="container-wide container">
-          <SectionHead eyebrow="How we work" title="How we build AI">
+          <SectionHead title="How we build AI">
             A clear path from first conversation to a system that&apos;s safe to
             run in production.
           </SectionHead>
@@ -223,10 +170,9 @@ export default function AiHubPage() {
             {aiProcess.map((p, i) => (
               <TimelineStep
                 key={p.title}
-                n={p.icon}
+                n={i + 1}
                 title={p.title}
                 body={p.body}
-                delay={i * 0.05}
               />
             ))}
           </div>
@@ -234,12 +180,7 @@ export default function AiHubPage() {
       </section>
 
       {/* FAQ */}
-      <section>
-        <div className="container">
-          <SectionHead eyebrow="FAQ" title="Frequently asked questions" />
-          <FaqAccordion items={aiHubFaqs} />
-        </div>
-      </section>
+      <FaqSection title="Frequently asked questions" items={aiHubFaqs} />
 
       <CtaBanner
         title="Ready to put AI to work?"

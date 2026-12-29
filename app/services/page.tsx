@@ -2,12 +2,14 @@ import type { Metadata } from "next";
 import {
   PageHero,
   SectionHead,
-  IconCard,
+  ArrowLink,
+  TimelineStep,
   CtaBanner,
 } from "@/components/sections/pieces";
-import { serviceOfferings, process } from "@/content/services";
+import { serviceOfferings, services, process } from "@/content/services";
 import { JsonLd } from "@/components/seo/json-ld";
 import { collectionPageJsonLd, toListItems } from "@/lib/structured-data";
+import { HeroIndex } from "@/components/sections/hero-aside";
 
 const description =
   "Custom web applications, SaaS development, UI/UX implementation, frontend and backend engineering, API integration, software modernization, and business automation.";
@@ -31,43 +33,55 @@ export default function ServicesPage() {
       />
       <PageHero
         crumbs={[{ label: "Home", href: "/" }, { label: "Services" }]}
-        eyebrow="Services"
-        title={
-          <>
-            Everything you need to{" "}
-            <span className="grad-text">build and scale</span> software
-          </>
-        }
+        title="Everything you need to build and scale software"
         lead="From first concept to production and beyond, we cover the full software lifecycle with modern engineering and thoughtful design."
+        aside={
+          <HeroIndex
+            title="Jump to a service"
+            items={services.map((s) => ({
+              label: s.label,
+              href: `#${s.slug}`,
+            }))}
+          />
+        }
       />
 
-      <section style={{ paddingTop: "clamp(24px,4vw,48px)" }}>
+      <section>
         <div className="container">
-          <div className="grid-2 grid">
-            {serviceOfferings.map((s) => (
-              <IconCard
-                key={s.title}
-                icon={s.icon}
-                title={s.title}
-                body={s.body}
-                href={s.href}
-              />
-            ))}
-          </div>
+          {services.map((s) => (
+            <article className="svc-row" key={s.slug} id={s.slug}>
+              <h2>{s.label}</h2>
+              <div>
+                <p>{s.intro}</p>
+                {s.technologies?.length ? (
+                  <p className="svc-tech">
+                    Built with {s.technologies.slice(0, 5).join(", ")}
+                  </p>
+                ) : null}
+              </div>
+              <div>
+                <ul>
+                  {s.capabilities.slice(0, 4).map((c) => (
+                    <li key={c.title}>{c.title}</li>
+                  ))}
+                </ul>
+                <ArrowLink href={`/services/${s.slug}`}>
+                  {`See ${s.label}`}
+                </ArrowLink>
+              </div>
+            </article>
+          ))}
         </div>
       </section>
 
-      <section style={{ background: "var(--bg-elev)" }}>
-        <div className="container-wide container">
-          <SectionHead
-            eyebrow="How we work"
-            title="A clear, collaborative process"
-          />
-          <div className="grid-4 grid">
-            {process.map((p) => (
-              <IconCard
+      <section>
+        <div className="container">
+          <SectionHead title="A clear, collaborative process" />
+          <div className="timeline">
+            {process.map((p, i) => (
+              <TimelineStep
                 key={p.title}
-                icon={p.icon}
+                n={i + 1}
                 title={p.title}
                 body={p.body}
               />

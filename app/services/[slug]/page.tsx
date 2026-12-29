@@ -100,7 +100,6 @@ export default async function ServiceDetailPage({ params }: Params) {
           { label: "Services", href: "/services" },
           { label: service.label },
         ]}
-        eyebrow={service.category}
         title={service.title}
         lead={service.intro}
         overview={service.overview}

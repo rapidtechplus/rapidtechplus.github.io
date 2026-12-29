@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { Reveal } from "@/components/reveal";
 import { ButtonLink } from "@/components/ui/button";
 import {
   PageHero,
@@ -33,21 +32,13 @@ export default function CareersPage() {
 
       <PageHero
         crumbs={[{ label: "Home", href: "/" }, { label: "Careers" }]}
-        eyebrow="Careers"
-        title={
-          <>
-            Build things that <span className="grad-text">actually ship</span>
-          </>
-        }
+        title="Build things that actually ship"
         lead="We're a small, senior, remote-first team building modern, AI-native software. If you care about craft and outcomes, you'll fit right in."
       />
 
-      <section style={{ paddingTop: "clamp(24px,4vw,48px)" }}>
-        <div className="container-wide container">
-          <SectionHead
-            eyebrow="Why join us"
-            title="What working here is like"
-          />
+      <section>
+        <div className="container">
+          <SectionHead title="What working here is like" />
           <div className="grid-2 grid">
             {careerBenefits.map((b) => (
               <IconCard
@@ -61,21 +52,20 @@ export default function CareersPage() {
         </div>
       </section>
 
-      <section style={{ background: "var(--bg-elev)" }}>
-        <div className="container-wide container">
-          <SectionHead eyebrow="Open roles" title="Where we're hiring">
+      <section>
+        <div className="container">
+          <SectionHead title="Where we're hiring">
             Don&apos;t see a perfect match? We&apos;re always glad to hear from
             exceptional people — introduce yourself below.
           </SectionHead>
           <div className="grid-2 grid">
-            {careerRoles.map((role, i) => (
-              <Reveal className="panel" key={role.title} delay={i * 0.05}>
-                <div className="chips" style={{ marginBottom: 14 }}>
-                  <span className="chip">{role.dept}</span>
-                  <span className="chip">{role.mode}</span>
-                  <span className="chip">{role.type}</span>
-                </div>
+            {careerRoles.map((role) => (
+              <div className="panel" key={role.title}>
                 <h3>{role.title}</h3>
+                <p className="role-meta">
+                  {role.dept}, {role.mode.toLowerCase()},{" "}
+                  {role.type.toLowerCase()}
+                </p>
                 <p style={{ marginTop: 8 }}>{role.body}</p>
                 <div style={{ marginTop: 20 }}>
                   <ButtonLink
@@ -87,7 +77,7 @@ export default function CareersPage() {
                     Apply for this role
                   </ButtonLink>
                 </div>
-              </Reveal>
+              </div>
             ))}
           </div>
         </div>
@@ -95,21 +85,17 @@ export default function CareersPage() {
 
       <section>
         <div className="container">
-          <Reveal className="panel" style={{ textAlign: "center" }}>
-            <span className="eyebrow">How to apply</span>
-            <h2 style={{ fontSize: "1.7rem" }}>Introduce yourself</h2>
-            <p style={{ maxWidth: "56ch", margin: "0 auto 22px" }}>
-              Send us a short note about what you do and a link to your work or
-              GitHub. We read every message and reply to strong fits.
-            </p>
-            <ButtonLink
-              href={`mailto:${careersEmail}?subject=${encodeURIComponent(
-                "Introduction — Careers",
-              )}`}
-            >
-              Email {careersEmail} →
-            </ButtonLink>
-          </Reveal>
+          <SectionHead title="Introduce yourself">
+            Send us a short note about what you do and a link to your work or
+            GitHub. We read every message and reply to strong fits.
+          </SectionHead>
+          <ButtonLink
+            href={`mailto:${careersEmail}?subject=${encodeURIComponent(
+              "Introduction — Careers",
+            )}`}
+          >
+            Email {careersEmail}
+          </ButtonLink>
         </div>
       </section>
 

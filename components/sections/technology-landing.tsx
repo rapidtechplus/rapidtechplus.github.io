@@ -1,6 +1,4 @@
 import type { ReactNode } from "react";
-import { Reveal } from "@/components/reveal";
-import { Ico } from "@/components/icon";
 import type { Crumb } from "@/components/sections/breadcrumbs";
 import type { Feature, Faq } from "@/content/types";
 import type { TechProject } from "@/content/technologies";
@@ -9,17 +7,17 @@ import {
   SectionHead,
   IconCard,
   RelatedGrid,
-  FaqAccordion,
+  FaqSection,
   CtaBanner,
   CtaActions,
   MetricStat,
-  Tag,
 } from "@/components/sections/pieces";
 import type { RelatedItem } from "@/components/sections/detail-layout";
 import {
   SectionNav,
   type SectionLink,
 } from "@/components/sections/section-nav";
+import { EngagementFacts } from "@/components/sections/hero-aside";
 
 /**
  * Technology landing template. Each `/technologies/[slug]` reads like a
@@ -31,7 +29,6 @@ import {
  */
 export function TechnologyLanding({
   crumbs,
-  eyebrow,
   title,
   lead,
   overview,
@@ -46,8 +43,7 @@ export function TechnologyLanding({
   assistant,
 }: {
   crumbs: Crumb[];
-  eyebrow: string;
-  title: ReactNode;
+  title: string;
   lead?: ReactNode;
   overview?: ReactNode;
   overviewTitle: string;
@@ -72,10 +68,10 @@ export function TechnologyLanding({
     <>
       <PageHero
         crumbs={crumbs}
-        eyebrow={eyebrow}
         title={title}
         lead={lead}
         actions={<CtaActions />}
+        aside={<EngagementFacts />}
       />
 
       <SectionNav sections={sections} />
@@ -83,35 +79,27 @@ export function TechnologyLanding({
       {/* Overview */}
       {overview ? (
         <section id="overview">
-          <div className="container-content container">
-            <Reveal>
-              <span className="eyebrow">Overview</span>
-              <h2>{overviewTitle}</h2>
-              <p>{overview}</p>
-            </Reveal>
+          <div className="container">
+            <SectionHead title={overviewTitle}>{overview}</SectionHead>
           </div>
         </section>
       ) : null}
 
       {/* Why [Tech] */}
       {reasons.length > 0 ? (
-        <section id="why-tech" className="band">
-          <div className="container-wide container">
-            <SectionHead
-              eyebrow={`Why ${label}`}
-              title={`Why build with ${label}`}
-            >
+        <section id="why-tech">
+          <div className="container">
+            <SectionHead title={`Why build with ${label}`}>
               What makes {label} the right foundation for the product
               you&rsquo;re building.
             </SectionHead>
             <div className="grid-3 grid">
-              {reasons.map((r, i) => (
+              {reasons.map((r) => (
                 <IconCard
                   key={r.title}
                   icon={r.icon}
                   title={r.title}
                   body={r.body}
-                  delay={i * 0.05}
                 />
               ))}
             </div>
@@ -122,18 +110,17 @@ export function TechnologyLanding({
       {/* Why Rapid Tech Plus */}
       {whyUs.length > 0 ? (
         <section id="why-us">
-          <div className="container-wide container">
-            <SectionHead eyebrow="Why us" title="Why Rapid Tech Plus">
+          <div className="container">
+            <SectionHead title="Why Rapid Tech Plus">
               Senior engineering, delivered the way your team already works.
             </SectionHead>
             <div className="grid-3 grid">
-              {whyUs.map((w, i) => (
+              {whyUs.map((w) => (
                 <IconCard
                   key={w.title}
                   icon={w.icon}
                   title={w.title}
                   body={w.body}
-                  delay={i * 0.05}
                 />
               ))}
             </div>
@@ -143,25 +130,16 @@ export function TechnologyLanding({
 
       {/* Projects */}
       {projects && projects.length > 0 ? (
-        <section id="projects" className="band">
-          <div className="container-wide container">
-            <SectionHead eyebrow="Projects" title={`${label} in action`}>
+        <section id="projects">
+          <div className="container">
+            <SectionHead title={`${label} in action`}>
               Representative builds that show what {label} delivers in
               production.
             </SectionHead>
             <div className="grid-3 grid">
-              {projects.map((p, i) => (
-                <Reveal
-                  className="card case-card"
-                  key={p.title}
-                  delay={i * 0.05}
-                >
-                  <div className="case-top">
-                    <span className="ico">
-                      <Ico name={p.icon} />
-                    </span>
-                    <Tag className="case-cat">{p.kind}</Tag>
-                  </div>
+              {projects.map((p) => (
+                <div className="card case-card" key={p.title}>
+                  <p className="case-cat">{p.kind}</p>
                   <h3>{p.title}</h3>
                   <p>{p.summary}</p>
                   <div className="case-metrics">
@@ -173,7 +151,7 @@ export function TechnologyLanding({
                       />
                     ))}
                   </div>
-                </Reveal>
+                </div>
               ))}
             </div>
           </div>
@@ -182,21 +160,12 @@ export function TechnologyLanding({
 
       {/* FAQs */}
       {faqs && faqs.length > 0 ? (
-        <section id="faq">
-          <div className="container">
-            <SectionHead eyebrow="FAQ" title="Frequently asked questions" />
-            <FaqAccordion items={faqs} />
-          </div>
-        </section>
+        <FaqSection title="Frequently asked questions" items={faqs} />
       ) : null}
 
       {/* Related technologies */}
       {related && related.length > 0 ? (
-        <RelatedGrid
-          eyebrow="Technologies"
-          title="Explore more technologies"
-          items={related}
-        />
+        <RelatedGrid title="Explore more technologies" items={related} />
       ) : null}
 
       <CtaBanner title={cta.title} body={cta.body} />

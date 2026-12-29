@@ -1,11 +1,9 @@
 import type { Metadata } from "next";
-import { Reveal } from "@/components/reveal";
 import {
   PageHero,
   SectionHead,
   IconCard,
-  TimelineStep,
-  FaqAccordion,
+  FaqSection,
   CtaBanner,
 } from "@/components/sections/pieces";
 import {
@@ -15,6 +13,9 @@ import {
 } from "@/content/site";
 import { JsonLd } from "@/components/seo/json-ld";
 import { faqPageJsonLd, webPageJsonLd } from "@/lib/structured-data";
+import { HeroIndex } from "@/components/sections/hero-aside";
+import { ProcessScroll } from "@/components/sections/process-scroll";
+import { WorkSplit } from "@/components/sections/work-split";
 
 const description =
   "How Rapid Tech Plus works — a transparent, iterative five-stage process from discovery and design through agile development, QA, launch, and ongoing support.";
@@ -39,45 +40,43 @@ export default function OurProcessPage() {
 
       <PageHero
         crumbs={[{ label: "Home", href: "/" }, { label: "Our Process" }]}
-        eyebrow="Our process"
-        title={
-          <>
-            From idea to launch,{" "}
-            <span className="grad-text">without surprises</span>
-          </>
-        }
+        title="From idea to launch, without surprises"
         lead="We work in clear, reviewable stages so you can see progress, steer early, and trust what ships."
+        aside={
+          <HeroIndex
+            title="The five stages"
+            ordered
+            items={tailoredProcess.map((s, i) => ({
+              label: s.title,
+              href: `#stage-${i + 1}`,
+            }))}
+          />
+        }
       />
 
-      <section style={{ paddingTop: "clamp(24px,4vw,48px)" }}>
-        <div className="container-wide container">
-          <SectionHead
-            eyebrow="How we work"
+      <section>
+        <div className="container">
+          <ProcessScroll
             title="Five stages, one accountable partner"
-          >
-            A tailored engagement, not a template — each stage builds on the
-            last with quality and communication built in.
-          </SectionHead>
-          <div className="timeline timeline-5">
-            {tailoredProcess.map((step, i) => (
-              <TimelineStep
-                key={step.title}
-                n={step.icon}
-                title={step.title}
-                body={step.body}
-                delay={i * 0.05}
-              />
-            ))}
-          </div>
+            lead="A tailored engagement, not a template. Each stage builds on the last, and each one ends with something you can review."
+            steps={tailoredProcess}
+          />
         </div>
       </section>
 
-      <section style={{ background: "var(--bg-elev)" }}>
-        <div className="container-wide container">
-          <SectionHead
-            eyebrow="What guides us"
-            title="Principles behind every engagement"
-          />
+      <section>
+        <div className="container">
+          <SectionHead title="Who does what">
+            AI speeds up the drafting. Our engineers and your team make the
+            decisions.
+          </SectionHead>
+          <WorkSplit />
+        </div>
+      </section>
+
+      <section>
+        <div className="container">
+          <SectionHead title="Principles behind every engagement" />
           <div className="grid-2 grid">
             {processPrinciples.map((p) => (
               <IconCard
@@ -91,14 +90,7 @@ export default function OurProcessPage() {
         </div>
       </section>
 
-      <section>
-        <div className="container">
-          <SectionHead eyebrow="FAQ" title="Working with us" />
-          <Reveal>
-            <FaqAccordion items={processFaqs} />
-          </Reveal>
-        </div>
-      </section>
+      <FaqSection title="Working with us" items={processFaqs} />
 
       <CtaBanner
         title="Ready to get started?"

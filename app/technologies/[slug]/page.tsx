@@ -91,12 +91,7 @@ export default async function TechnologyPage({ params }: Params) {
           { label: "Technologies", href: "/technologies" },
           { label: tech.label },
         ]}
-        eyebrow="Technologies"
-        title={
-          <>
-            {tech.label} <span className="grad-text">Development</span>
-          </>
-        }
+        title={`${tech.label} Development`}
         lead={tech.intro}
         overview={tech.overview}
         overviewTitle={`${tech.label} development at Rapid Tech Plus`}

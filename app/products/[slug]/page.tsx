@@ -77,19 +77,13 @@ export default async function ProductDetailPage({ params }: Params) {
           { label: "Products", href: "/products" },
           { label: product.label },
         ]}
-        eyebrow="Products"
-        title={
-          <>
-            {product.title} <span className="grad-text">built to last</span>
-          </>
-        }
+        title={`${product.title} built to last`}
         lead={product.intro}
         overview={product.overview}
         capabilities={product.capabilities}
         capabilitiesTitle={`What we build into ${product.label.toLowerCase()}`}
         faqs={productFaqs}
         related={related}
-        relatedEyebrow="More products"
         relatedTitle="Other things we build"
         cta={{
           title: `Planning a ${product.label.toLowerCase()} project?`,

@@ -520,21 +520,44 @@ export const hireRoles: HireRole[] = [
  * Engagement models shared across every role — how clients actually hire. Shown
  * on the `/hire` hub and reusable on role pages.
  */
-export const engagementModels: Feature[] = [
+export type EngagementModel = Feature & {
+  leads: string;
+  people: string;
+  bestWhen: string;
+  href: string;
+  linkLabel: string;
+};
+
+export const engagementModels: EngagementModel[] = [
   {
     icon: "user-plus",
     title: "Staff augmentation",
     body: "Add senior specialists to your existing team on a flexible, ongoing basis — you keep direction and ownership.",
+    leads: "You do",
+    people: "One or more specialists inside your team",
+    bestWhen: "You have a roadmap and need more hands or a missing skill",
+    href: "/hire/staff-augmentation",
+    linkLabel: "Add people",
   },
   {
     icon: "users",
     title: "Dedicated team",
     body: "A cross-functional team working exclusively on your product, as an extension of your own.",
+    leads: "You set priorities, the team runs its own work",
+    people: "Engineers, design and QA who work only for you",
+    bestWhen: "A product needs steady progress for months, not weeks",
+    href: "/hire/full-product-team",
+    linkLabel: "Get a team",
   },
   {
     icon: "rocket",
     title: "Managed delivery",
     body: "We own a defined scope end to end and deliver against agreed milestones — a fixed outcome, not just hours.",
+    leads: "We do, against milestones you approve",
+    people: "Whoever the scope needs, assembled by us",
+    bestWhen: "You know the outcome you want and would rather not manage it",
+    href: "/hire/managed-delivery",
+    linkLabel: "Hand over a project",
   },
 ];
 

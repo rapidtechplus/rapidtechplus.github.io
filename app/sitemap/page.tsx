@@ -1,8 +1,6 @@
 import type { Metadata } from "next";
-import { Breadcrumbs } from "@/components/sections/breadcrumbs";
 import Link from "next/link";
-import { Reveal } from "@/components/reveal";
-import { CtaBanner } from "@/components/sections/pieces";
+import { CtaBanner, PageHero } from "@/components/sections/pieces";
 import { sitemapGroups } from "@/content/site";
 
 export const metadata: Metadata = {
@@ -15,26 +13,18 @@ export const metadata: Metadata = {
 export default function SitemapPage() {
   return (
     <>
-      <section className="page-hero">
-        <div className="container">
-          <Breadcrumbs
-            items={[{ label: "Home", href: "/" }, { label: "Sitemap" }]}
-          />
-          <span className="eyebrow">Sitemap</span>
-          <h1>
-            Everything on <span className="grad-text">Rapid Tech Plus</span>
-          </h1>
-          <p>
-            A complete map of our website. Jump straight to any page below.
-          </p>
-        </div>
-      </section>
+      <PageHero
+        crumbs={[{ label: "Home", href: "/" }, { label: "Sitemap" }]}
+        title="Everything on Rapid Tech Plus"
+        lead="Every page on the website, grouped by topic."
+      />
 
-      <section style={{ paddingTop: "clamp(24px,4vw,48px)" }}>
-        <div className="container-wide container">
-          <div className="grid grid-4">
-            {sitemapGroups.map((group, i) => (
-              <Reveal className="card" key={group.title} delay={i * 0.05}>
+      <section>
+        <div className="container">
+          <h2 className="sr-only">All pages</h2>
+          <div className="grid-4 grid">
+            {sitemapGroups.map((group) => (
+              <div className="card" key={group.title}>
                 <h3>{group.title}</h3>
                 <ul className="sitemap-links">
                   {group.links.map((link) => (
@@ -43,7 +33,7 @@ export default function SitemapPage() {
                     </li>
                   ))}
                 </ul>
-              </Reveal>
+              </div>
             ))}
           </div>
         </div>

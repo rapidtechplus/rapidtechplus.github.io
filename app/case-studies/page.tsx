@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { PageHero, CaseCard, DualCta } from "@/components/sections/pieces";
+import { PageHero, CaseCard, CtaBanner } from "@/components/sections/pieces";
 import {
   caseStudies,
   caseStudyCards,
@@ -34,39 +34,33 @@ export default function CaseStudiesPage() {
 
       <PageHero
         crumbs={[{ label: "Home", href: "/" }, { label: "Case Studies" }]}
-        eyebrow="Case studies"
-        title={
-          <>
-            Outcomes we&apos;ve <span className="grad-text">delivered</span>
-          </>
-        }
-        lead="A look at the kinds of engagements we take on — the problem, the build, and the measurable results. Representative until each client-approved study is published in full."
+        title="The kind of work we take on"
+        lead="Representative engagements: the problem, what we would build, and the result it aims for. We will publish named client studies once each client has approved theirs."
       />
 
-      <section style={{ paddingTop: "clamp(24px,4vw,48px)" }}>
-        <div className="container-wide container">
+      <section>
+        <div className="container">
+          <h2 className="sr-only">All engagements</h2>
           <div className="grid-3 grid">
-            {caseStudies.map((c, i) => (
+            {caseStudies.map((c) => (
               <CaseCard
                 key={c.slug}
-                icon={c.icon}
                 title={c.title}
                 client={c.client}
                 category={c.category}
                 summary={c.summary}
                 metrics={c.metrics}
                 href={caseStudyHref(c.slug)}
-                delay={i * 0.05}
               />
             ))}
           </div>
-
-          <DualCta
-            title="Want results like these?"
-            body="Tell us what you're building and we'll scope the fastest, most reliable path to shipping it."
-          />
         </div>
       </section>
+
+      <CtaBanner
+        title="Working on something similar?"
+        body="Tell us what you're building and we'll suggest how to approach it."
+      />
     </>
   );
 }

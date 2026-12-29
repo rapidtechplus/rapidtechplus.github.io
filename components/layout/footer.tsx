@@ -57,7 +57,7 @@ export function Footer() {
 
   return (
     <footer className="footer surface-dark">
-      <div className="container-full footer-shell container">
+      <div className="footer-shell container">
         {/* Masthead — brand lockup + newsletter capture spanning the full width. */}
         <div className="footer-masthead">
           <div className="foot-brand">
@@ -122,10 +122,6 @@ export function Footer() {
               </div>
             ))}
           </div>
-        </div>
-
-        <div className="foot-wordmark" aria-hidden>
-          {site.name}
         </div>
 
         <div className="footer-bottom">

@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { Reveal } from "@/components/reveal";
 import {
   PageHero,
   SectionHead,
@@ -37,48 +36,39 @@ export default function TechnologiesPage() {
       />
       <PageHero
         crumbs={[{ label: "Home", href: "/" }, { label: "Technologies" }]}
-        eyebrow="Technologies"
-        title={
-          <>
-            A modern, <span className="grad-text">proven stack</span>
-          </>
-        }
+        title="A modern, proven stack"
         lead="We choose reliable, well-supported tools that keep projects fast to build, easy to maintain, and ready to scale."
       />
 
-      <section style={{ paddingTop: "clamp(24px,4vw,48px)" }}>
-        <div className="container-wide container">
-          <SectionHead
-            eyebrow="Core stacks"
-            title="Technologies we specialise in"
-          >
+      <section>
+        <div className="container">
+          <SectionHead title="Technologies we specialise in">
             Deep expertise in the frameworks and platforms that power modern
             products — each with a dedicated engineering practice.
           </SectionHead>
           <div className="grid-3 grid">
-            {technologies.map((t, i) => (
+            {technologies.map((t) => (
               <IconCard
                 key={t.slug}
                 icon={t.icon}
                 title={`${t.label} Development`}
                 body={t.summary}
                 href={`/technologies/${t.slug}`}
-                delay={i * 0.05}
               />
             ))}
           </div>
         </div>
       </section>
 
-      <section className="band">
-        <div className="container-wide container">
-          <SectionHead eyebrow="Full stack" title="The broader toolkit">
+      <section>
+        <div className="container">
+          <SectionHead title="The broader toolkit">
             The wider set of languages, tools, and platforms we build and ship
             with every day.
           </SectionHead>
           <div className="grid-2 grid">
             {techGroups.map((group) => (
-              <Reveal className="panel" key={group.title}>
+              <div className="panel" key={group.title}>
                 <h3>{group.title}</h3>
                 <div className="chips" style={{ marginTop: 16 }}>
                   {group.items.map((item) => (
@@ -87,7 +77,7 @@ export default function TechnologiesPage() {
                     </span>
                   ))}
                 </div>
-              </Reveal>
+              </div>
             ))}
           </div>
         </div>

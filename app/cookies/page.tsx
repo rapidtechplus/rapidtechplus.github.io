@@ -13,13 +13,11 @@ export default function CookiePolicyPage() {
     <>
       <PageHero
         crumbs={[{ label: "Home", href: "/" }, { label: "Cookie Policy" }]}
-        eyebrow="Legal"
         title="Cookie Policy"
-        container="container-content"
       />
 
-      <section style={{ paddingTop: 0 }}>
-        <div className="prose container-content container">
+      <section>
+        <div className="prose container">
           <p className="updated">Last updated: 13 July 2026</p>
 
           <p>

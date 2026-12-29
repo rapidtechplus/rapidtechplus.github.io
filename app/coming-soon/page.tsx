@@ -12,17 +12,16 @@ export const metadata: Metadata = {
 
 export default function ComingSoonPage() {
   return (
-    <section className="page-hero" style={{ paddingTop: "16vh" }}>
-      <div className="container container-content">
-        <span className="eyebrow">Coming soon</span>
+    <section className="page-hero page-hero-status">
+      <div className="container">
         <h1>This page is on the way</h1>
-        <p>
+        <p className="page-hero-lead">
           We&apos;re still building this part of the site. It&apos;ll be live
           soon — in the meantime, take a look at what we&apos;ve shipped, or
           reach out and we&apos;ll point you in the right direction.
         </p>
-        <div className="hero-actions" style={{ marginTop: 28 }}>
-          <ButtonLink href="/">Back to home →</ButtonLink>
+        <div className="hero-actions page-hero-actions">
+          <ButtonLink href="/">Back to home</ButtonLink>
           <ButtonLink href="/contact" variant="ghost">
             Get in touch
           </ButtonLink>
