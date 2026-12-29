@@ -1,79 +1,47 @@
 # UI Guidelines
 
-Practical rules for building screens. The token reference is
-[`design-system.md`](./design-system.md); this covers how to _apply_ it.
+How to apply the [design system](./design-system.md) when building a screen.
+Never let the site read as a generic agency template.
 
-Aesthetic target: premium, credible IT-services company — an enterprise-light
-composition (white and soft-grey surfaces, navy type, brand-blue actions,
-immersive technology visuals; Stripe · Vercel · Linear), keyed to the logo's
-colours.
-Never let the UI read as a generic agency template.
+## Building a page
 
----
+1. `PageHero` with a specific `h1`. If the page has an index or key facts, put
+   them in `aside`; otherwise leave it out.
+2. Sections, each opened by `SectionHead`. Say one thing per section.
+3. `FaqSection` if there are real questions.
+4. `CtaBanner`, always last. It joins the footer.
 
-## Layout
+Do not set section backgrounds: banding is computed in CSS.
 
-- **Container:** `max-width: 1120px` (`--maxw`), `24px` side padding. Content
-  never touches the viewport edge.
-- **Section rhythm:** `padding: clamp(64px, 9vw, 120px) 0`. Adjacent
-  same-purpose sections drop `padding-top` to avoid double gaps.
-- **Generous whitespace** is the default — when unsure, add space, not elements.
-- **Grids:** `20px` gap; 3–4 columns at desktop, collapsing per the responsive
-  rules below.
+## Choosing a form for the content
 
-## Section anatomy
+| Content                               | Form                        |
+| ------------------------------------- | --------------------------- |
+| Options a visitor must choose between | Compared columns, same rows |
+| Long list of destinations             | `Directory`                 |
+| Items that need a sentence each       | Grid of `IconCard`          |
+| Steps in order                        | Numbered stages             |
+| Us versus alternatives                | `Comparison` table          |
 
-The standard pattern is **Eyebrow → Heading → Lead**, centered, `max-width:
-680px`, with `clamp(40px, 6vw, 64px)` bottom margin before content. Use the
-`SectionHead` primitive rather than hand-rolling it.
+Number things only when the order matters. Vary the form between neighbouring
+sections; three grids in a row is a sign one of them should be a list.
 
-## Typography in practice
+## Writing
 
-- One `h1` per page. Use the heading scale from the design system — don't set
-  ad-hoc font sizes.
-- Constrain measure: hero heading `~15ch`, lead `~60ch`, prose `780px`.
-- Gradient-clip (`.grad-text`) only accent words in a headline, never whole
-  paragraphs.
-
-## Color usage
-
-- Reference tokens (`var(--accent)`), never raw hex.
-- Accent (cyan/blue) is for eyebrows, icons, focus, and gradient CTAs — use it
-  sparingly so it stays meaningful.
-- Elevation is communicated with `--bg-elev` layers + hairline borders, not heavy
-  shadows.
-
-## Components
-
-- **Buttons** — pill-shaped via the `Button`/`ButtonLink` cva API. `primary`
-  (gradient fill) for the single most important action per view; `ghost` for
-  secondary. Never place two primaries side by side.
-- **Cards** (`.card`) — elevated surface, hairline border, `radius-lg`, lift on
-  hover. Icon tile (`.ico`) uses `accent-soft` background.
-- **Panels** (`.panel`) — grouped content (feature lists, the contact form).
-- **Chips** (`.chip`) — the tech-stack tags.
-- **CTA banner** (`.cta-banner`) — light panel with sky glows, a dot grid and
-  flowing shapes; closes most pages. The homepage adds three value points.
-- **Primary CTA label** — always `CTA_LABEL` from `config/site.ts`
-  ("Start a project"); never hardcode the wording.
+- Headings make a statement or name the thing. No label above them.
+- Short words, active voice, sentence case.
+- Link text names its destination. No trailing "→" typed into labels.
+- Never add a statistic, client, quote or promise the owner has not supplied.
+  Illustrative case studies carry their disclosure text.
 
 ## Do / Don't
 
-**Do:** large type, soft shadows, rounded corners, subtle gradients, tasteful
-motion, clear hierarchy.
-**Don't:** bright flashy colors, dense paragraphs, cluttered grids, decorative
-noise, or animation that competes for attention.
+**Do:** large type, solid colour, whitespace, hairlines, one clear action.
+**Don't:** gradients, glows, pills, floating cards, icon tiles, scroll reveals,
+all-caps labels, two primary buttons side by side.
 
-## Responsive rules
+## Before calling it done
 
-| Breakpoint | Behavior                                                                  |
-| ---------- | ------------------------------------------------------------------------- |
-| `≤ 900px`  | 3/4-col grids → 2-col; stats → 2-col; split & contact stack; footer 2-col |
-| `≤ 640px`  | Base font 16px; grids → 1-col; nav → toggle menu; hero actions stack      |
-
-Check every new component at desktop, ≤900px, and ≤640px, on the light page surface **and** inside the dark bands (hero, CTA, footer).
-
-## Accessibility (see [`accessibility.md`](./accessibility.md))
-
-Semantic HTML, AA contrast, visible focus, `aria-label` on icon-only controls,
-`alt` on imagery, `aria-hidden` on decorative glyphs.
+Check 320, 375, 768, 1024, 1280, 1440 and 1920 px, the page with a keyboard, and
+the same page with `.dark` on `<html>`. See
+[`accessibility.md`](./accessibility.md) and the checklist in `CLAUDE.md`.

@@ -37,7 +37,7 @@
   --brand-navy-ink: #0a1322; /* dark canvas: the navy taken to near-black */
   --brand-navy-deep: #12294a;
   --brand-navy: #183860; /* "R" body + wordmark */
-  --brand-blue: #3a6fa8; /* gradient mid-tone */
+  --brand-blue: #3a6fa8; /* mid-tone between navy and sky */
   --brand-sky: #5890d0; /* arrow tip + "PLUS" */
   --brand-sky-light: #8ab8ea;
   --brand-steel: #888e92; /* leg + tagline */
@@ -46,7 +46,7 @@
   /* The lockup's navy and grey type vanish on a dark canvas, so the logo sits
      on this plate wherever the surface is dark. Never recolour the mark. */
   --logo-plate: #ffffff;
-  /* Label colour on the brand gradient itself (theme-independent). */
+  /* Label colour on a brand-navy fill (theme-independent). */
   --on-brand: #ffffff;
   --white: #ffffff;
 
@@ -117,7 +117,7 @@
   --text-dim: #5f7089;
 
   /* Text/icon accent is the sky darkened to 5.9:1 on white; the raw sky is
-     reserved for large type, gradients and non-text accents. */
+     reserved for large type and non-text accents. */
   --accent: #2b66a8;
   --accent-2: var(--brand-navy);
   --accent-soft: rgba(43, 102, 168, 0.09);
@@ -2513,9 +2513,8 @@ main > :nth-child(even of section:not(.page-hero, .home-hero, .cta-band)) {
 }
 .prose a {
   color: var(--accent);
-}
-.prose a:hover {
   text-decoration: underline;
+  text-underline-offset: 3px;
 }
 .prose .updated {
   color: var(--text-dim);
@@ -2798,7 +2797,7 @@ a.contact-method:focus-visible {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
-.footer h3 {
+.footer h2 {
   font-family: var(--font);
   font-size: 1rem;
   color: var(--footer-text);
@@ -3402,12 +3401,10 @@ a.contact-method:focus-visible {
      hero console's own telemetry is exempt — it is `aria-hidden` decoration
      that is meant to look like dense terminal output.
 
-     The two contact labels are matched via their parent on purpose: their base
-     rules are `.contact-method .cm-label` / `.contact-place .cp-label`, so a
-     bare `.cm-label` here loses on specificity and the floor silently does
-     nothing. Keep these selectors at least as specific as the base rule. */
+     Keep these selectors at least as specific as their base rules, or the
+     floor silently does nothing. */
   .contact-method .cm-label,
-  .footer h3,
+  .footer h2,
   .case-cat,
   .case-metric-label,
   .foot-hours-label,

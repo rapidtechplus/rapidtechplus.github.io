@@ -25,18 +25,21 @@ app/                      App Router — one folder per route
 
 components/
   layout/                 Page chrome — nav.tsx, footer.tsx
-  sections/               Composable page sections — pieces.tsx (SectionHead, IconCard, CtaBanner)
+  sections/               Composable page sections — pieces.tsx (PageHero, SectionHead, IconCard,
+                          CtaBanner), hero-aside, engagement-models, comparison, directory, …
+    home/                 Homepage only — brief-box.tsx
   ui/                     Primitives — button.tsx (shadcn-style: cva + Slot)
-  reveal.tsx              Scroll-in animation wrapper (motion)
   theme-provider.tsx      next-themes provider
   theme-toggle.tsx        Light/dark toggle
   contact-form.tsx        Backend-free mailto form
 
 content/                  Typed static content — single source of truth for copy
-  site.ts                 Company details, nav, footer, and all page section data
+  site.ts                 Company details, nav, footer, and shared section data
+  home.ts                 Homepage sections, including the brief-box project types
 
 lib/                      Shared, framework-agnostic helpers
-  utils.ts                cn() (clsx + tailwind-merge)
+  utils.ts                cn() (clsx + tailwind-merge), slugify(), gridClass()
+  brief.ts                Carries the homepage brief to /contact (sessionStorage)
   og-image.tsx            Shared Open Graph card template (Satori)
   structured-data.ts      schema.org JSON-LD builders
 
@@ -74,8 +77,8 @@ config/                   Shared constants (site.ts, og-templates.ts)
 - **`sections/`** — larger presentational blocks composed from primitives and fed by
   `content/`. Reused across pages (e.g. `IconCard`, `CtaBanner`).
 - **`layout/`** — global chrome rendered once in the root layout.
-- **Top-level `components/*`** — cross-cutting behavior components (theming, animation,
-  the contact form) that don't fit the three buckets above.
+- **Top-level `components/*`** — cross-cutting behavior components (theming, the
+  contact form) that don't fit the three buckets above.
 
 Keep components small and single-purpose. If a page file grows past ~150 lines of JSX,
 extract sections into `sections/`.
@@ -86,7 +89,7 @@ extract sections into `sections/`.
 
 - Default to **server components**. They ship no JS and export `metadata`.
 - Add `"use client"` only when a component needs state, effects, browser APIs, or
-  event handlers: currently `nav.tsx`, `reveal.tsx`, `theme-provider.tsx`,
+  event handlers: currently `nav.tsx`, `brief-box.tsx`, `theme-provider.tsx`,
   `theme-toggle.tsx`, `contact-form.tsx`.
 - Route `page.tsx` files stay server components and export `metadata`; push
   interactivity down into small client children.

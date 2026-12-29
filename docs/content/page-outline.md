@@ -1,75 +1,50 @@
 # Page Outline
 
-Section-by-section structure of each page. Copy for all of these lives in
-`content/site.ts`; this is the map. See [`sitemap.md`](./sitemap.md) for routes.
+Section-by-section structure of each page. Copy lives in
+`content/`; this is the map. See [`sitemap.md`](./sitemap.md) for routes.
 
 ---
 
 ## Home (`/`)
 
-1. **Hero** — headline, lead, primary + ghost CTA.
-2. **Company intro / stats** — short positioning + `homeStats` (10+ years, 100%
-   quality, 24/7, ∞ scale).
-3. **Core services** — grid from `homeServices` (6 items).
-4. **Products preview** — grid from `products`, linking to `/products`.
-5. **Technologies** — chip list from `techStack`.
-6. **Process** — 4 steps from `process` (Discover → Design → Build → Launch).
-7. **Why choose us** — `whyUs` + `homeFeatures`.
-8. **FAQ** — `faqs` (6 items) as native `<details>` accordions; emits `FAQPage`
-   JSON-LD.
-9. **Contact CTA** — `CtaBanner` to `/contact`.
+Copy in `content/home.ts`.
 
-**Planned additions** (per PRD, not yet built as dedicated sections): AI
-Capabilities, Open Source & Innovation.
+1. **Brief box**: project type, description, live outline of how it would start.
+2. **Three ways to work with us**: the engagement models compared.
+3. **What we build**: the eight services.
+4. **Who does what**: AI drafts, engineers decide, the client steers.
+5. **Process**: five stages.
+6. **FAQ** beside a contact card, with `FAQPage` JSON-LD.
+7. **CTA**.
 
-## About (`/about`)
+## Hubs
 
-1. Hero / intro.
-2. **At a glance** — `aboutGlance` (3 items).
-3. **Values** — `aboutValues` (6 items).
-4. Contact CTA.
+- **`/services`**: hero index, one row per service, process.
+- **`/hire`**: roles as a directory by discipline, then the engagement models.
+- **`/solutions`**: directory grouped by outcome.
+- **`/ai`**: hero index in adoption order, capabilities, how we build, FAQ.
+- **`/industries`, `/technologies`, `/products`, `/case-studies`**: joined grids.
 
-## Services (`/services`)
+## Detail pages
 
-1. Hero / intro.
-2. **Services grid** — `services` (8 items, richer than the homepage subset).
-3. **Process** — reused `process` steps.
-4. Contact CTA.
+`/services`, `/hire`, `/solutions`, `/industries`, `/technologies`, `/ai` and
+`/products` `[slug]` pages share the landing templates in
+`components/sections/`: hero with an engagement-facts panel, what is included,
+problems, stack, process, outcomes, related links, FAQ, CTA.
+`/case-studies/[slug]` runs problem, approach, result, stack, related work, and
+carries the representative-engagement disclosure in its hero.
 
-## Products (`/products`)
+## Company
 
-1. Hero / intro.
-2. **Products grid** — `products` (6 items).
-3. Contact CTA.
-4. _(Future: product detail pages via `/products/[slug]`.)_
+- **`/about`**: at a glance, story, values.
+- **`/why-us`**: comparison table, when we fit and when we do not.
+- **`/our-process`**: the stages in full, linkable as `#stage-n`.
+- **`/contact`**: form (a `mailto:` flow, prefilled from the brief) and details.
+- **`/careers`**, **`/engineering`**, **`/open-source`**, **`/blog`**.
 
-## Industries (`/industries`)
+## Legal and 404
 
-1. Hero / intro.
-2. **Industries grid** — `industries` (6 items).
-3. Contact CTA.
-
-## Technologies (`/technologies`)
-
-1. Hero / intro.
-2. **Grouped stack** — `techGroups` (Languages & Frameworks, Styling & UI, Data
-   & APIs, Cloud & DevOps) rendered as panels of chips.
-3. Contact CTA.
-
-## Contact (`/contact`)
-
-1. Hero / intro.
-2. **Contact details** — email, support email, location, hours (from `site`).
-3. **Contact form** — backend-free `mailto` flow (`contact-form.tsx`).
-
-## Privacy (`/privacy`) & Terms (`/terms`)
-
-Single-column `.prose` legal documents (`780px` measure). Required for
-verification. Keep company name, contact, and effective date accurate.
-
-## 404 (`not-found.tsx`)
-
-Branded not-found with a clear path back to Home.
+Single-column `.prose`. `not-found.tsx` leads back to the main sections.
 
 ---
 
@@ -78,4 +53,4 @@ Branded not-found with a clear path back to Home.
 - Sections are built from `components/sections` primitives (`SectionHead`,
   `IconCard`, `CtaBanner`) fed by `content/site.ts`.
 - Every content page closes with a contact CTA.
-- The **Eyebrow → Heading → Lead** pattern opens each section.
+- `SectionHead` opens each section: heading, then one lead beside it.

@@ -5,7 +5,7 @@ Next.js 15 app and deployed to GitHub Pages.
 
 ## Stack
 
-Next.js 15 · React 19 · TypeScript · Tailwind CSS v4 · motion · lucide-react ·
+Next.js 15 · React 19 · TypeScript · Tailwind CSS v4 · lucide-react ·
 ESLint · Prettier · Husky.
 
 ## Local development

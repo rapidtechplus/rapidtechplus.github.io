@@ -21,12 +21,12 @@ import {
 import { HeroIndex } from "@/components/sections/hero-aside";
 
 export const metadata: Metadata = {
-  title: "Artificial Intelligence",
+  title: "AI Agents, RAG & Automation",
   description:
     "Production AI that does real work — AI agents, LLM integration, RAG, MCP servers, automation, enterprise AI, and AI consulting, built with guardrails and evaluation from day one.",
   alternates: { canonical: "/ai" },
   openGraph: {
-    title: "Artificial Intelligence — Rapid Tech Plus",
+    title: "AI Agents, RAG & Automation — Rapid Tech Plus",
     description:
       "Agents, LLMs, RAG, MCP servers, automation, and enterprise AI — production-grade, secure, and evaluated.",
     url: "/ai",

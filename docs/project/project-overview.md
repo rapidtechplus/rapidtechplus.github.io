@@ -13,13 +13,13 @@ rewrites.
 
 ## Snapshot
 
-|           |                                                                                       |
-| --------- | ------------------------------------------------------------------------------------- |
-| Live URL  | https://rapidtechplus.github.io                                                       |
-| Repo      | `rapidtechplus/rapidtechplus.github.io` (branch `master`)                             |
-| Stack     | Next.js 15 · React 19 · TypeScript (strict) · Tailwind CSS v4 · motion · lucide-react |
-| Rendering | `output: "export"` → static `out/`, no server runtime                                 |
-| Deploy    | GitHub Actions → GitHub Pages                                                         |
+|           |                                                                              |
+| --------- | ---------------------------------------------------------------------------- |
+| Live URL  | https://rapidtechplus.github.io                                              |
+| Repo      | `rapidtechplus/rapidtechplus.github.io` (branch `master`)                    |
+| Stack     | Next.js 15 · React 19 · TypeScript (strict) · Tailwind CSS v4 · lucide-react |
+| Rendering | `output: "export"` → static `out/`, no server runtime                        |
+| Deploy    | GitHub Actions → GitHub Pages                                                |
 
 ## Hard constraints
 

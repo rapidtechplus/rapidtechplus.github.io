@@ -24,7 +24,7 @@ in [`design-system.md`](./design-system.md); brand facts live in
 - Assets: `public/brand/` (paths in `site.logo`), `public/favicon.ico`,
   `public/apple-touch-icon.png`, plus the generated social cards
   `app/**/opengraph-image.png` (template: `lib/og-image.tsx`, rebuilt with
-  `npm run og:generate`). Keep the gradient and proportions consistent if the
+  `npm run og:generate`). Keep the colours and proportions consistent if the
   mark evolves — the OG template hardcodes the brand colours as literals, since
   Satori resolves no CSS variables.
 
@@ -46,19 +46,16 @@ Every colour is sampled from the logo itself (Phase 39; sampling in
 [`../audit/redesign-audit-2026-10.md`](../audit/redesign-audit-2026-10.md)):
 
 - **Navy `#183860`** — the "R" body and "RAPID TECH" wordmark. Primary
-  actions and headline gradients in light; the ink the dark theme is built on.
-- **Sky `#5890d0`** — the rising arrow and "PLUS". Accents, the gradient's
-  end, and the primary action in dark. Darkened to `#2b66a8` wherever it has
+  actions and the closing band; the ink the dark theme is built on.
+- **Sky `#5890d0`** — the rising arrow and "PLUS". Accents, and
+  the primary action in dark. Darkened to `#2b66a8` wherever it has
   to carry text on white (5.9:1).
 - **Steel `#888e92`** — the grey leg and "THE WAY TO WEB PRESENCE". Reserved
   for the logo; muted text uses navy-tinted greys instead.
-- **`--grad`** — the R's own navy → sky ramp.
 
-Light is the designed (and, for now, only) theme — enterprise-light (Phase
-40): white and soft-grey surfaces, navy type, brand-blue actions, sky glows
-and a fine dot grid behind the heroes, and a navy footer closing the page.
-Dark surfaces appear only where they add contrast (the footer, the hero's
-glass core and code panel, the dashboard sidebar). A full dark theme exists
+Light is the designed (and, for now, only) theme: white and cool-tint sections,
+navy type and actions, solid colour only (Phase 44). Dark surfaces are the navy
+closing band, the ink footer and single highlighted panels. A full dark theme exists
 in the tokens but is disabled until the owner wants it back. Tokens in
 [`design-system.md`](./design-system.md).
 
